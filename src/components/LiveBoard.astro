@@ -1,0 +1,41 @@
+---
+import { useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+import { stations, type Station } from "../lib/stations";
+
+interface Props {
+  lang: Lang;
+  station: Station;
+  /** Let the visitor choose another station. */
+  selectable?: boolean;
+}
+const { lang, station, selectable = false } = Astro.props;
+const t = useText(lang);
+---
+<section class="board" aria-labelledby="board-title" data-board data-station={station.id} data-text={JSON.stringify(t.board)}>
+  <div class="board-top">
+    <h2 id="board-title">{t.board.title}</h2>
+    <span class="board-state" data-board-state data-state="loading" role="status" hidden>{t.board.loading}</span>
+  </div>
+  {selectable ? (
+    <label class="board-picker">
+      <span>{t.board.station}</span>
+      <select data-board-select autocomplete="off">
+        {stations.map((s) => (
+          <option value={s.id} selected={s.id === station.id} data-href={routeFor("station", lang, s.slug)}>{s.name}</option>
+        ))}
+      </select>
+    </label>
+  ) : (
+    <p class="board-station">{station.name}</p>
+  )}
+  <div class="board-arrivals" data-board-arrivals>
+    <noscript><p class="board-empty">{t.board.noScript}</p></noscript>
+  </div>
+  <p class="board-message" data-board-message hidden></p>
+  {selectable && <a class="board-link" data-board-link href={routeFor("station", lang, station.slug)}>{t.board.seeStation} →</a>}
+  <p class="board-status" data-service-status hidden></p>
+</section>
+<script>
+  import "../scripts/live-board";
+</script>

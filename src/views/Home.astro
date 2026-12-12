@@ -1,0 +1,68 @@
+---
+import JsonLd from "../components/JsonLd.astro";
+import LiveBoard from "../components/LiveBoard.astro";
+import StoreButtons from "../components/StoreButtons.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { APP_STORE_URL, GOOGLE_PLAY_URL, SITE_URL } from "../lib/config";
+import { useText, type Lang } from "../lib/i18n";
+import { absoluteUrl, routeFor } from "../lib/routes";
+import { stations } from "../lib/stations";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+const defaultStation = stations.find((s) => s.slug === "recogidas") ?? stations[0];
+const explore = (["stations", "timetable", "fares"] as const).map((page) => ({ href: routeFor(page, lang), name: t.nav[page], text: t.home.explore[page] }));
+const team = ["José de los Ríos", "Marcos Baena Solar", "Adolfo Martínez Olmedo", "Pablo Delgado Galera"];
+---
+<BaseLayout lang={lang} page="home" title={t.home.title} description={t.home.description}>
+  <Fragment slot="head">
+    <JsonLd data={{ "@type": "WebSite", name: "Granada Metro App", url: `${SITE_URL}/`, inLanguage: ["es", "en"] }} />
+    <JsonLd data={{
+      "@type": "MobileApplication", name: "Granada Metro App", description: t.home.description,
+      operatingSystem: "Android, iOS", applicationCategory: "TravelApplication", url: absoluteUrl(routeFor("home", lang)),
+      image: absoluteUrl("/apple-touch-icon.png"), installUrl: [GOOGLE_PLAY_URL, APP_STORE_URL],
+      offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    }} />
+  </Fragment>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="badge">{t.home.badge}</p>
+      <h1>
+        <span class="hero-eyebrow">{t.home.eyebrow}</span>
+        <span class="hero-headline">{t.home.headline} <em>{t.home.headlineAccent}</em></span>
+      </h1>
+      <p class="lead">{t.home.intro}</p>
+      <div id="download"><StoreButtons lang={lang} /></div>
+    </div>
+    <div class="hero-board"><LiveBoard lang={lang} station={defaultStation} selectable /></div>
+  </section>
+
+  <dl class="stats">
+    {t.home.stats.map((stat) => <div><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+  </dl>
+
+  <section class="section">
+    <p class="eyebrow">{t.home.exploreEyebrow}</p>
+    <h2 class="section-title">{t.home.exploreTitle}</h2>
+    <ul class="cards">
+      {explore.map((item) => <li><a class="card" href={item.href}><h3>{item.name}</h3><p>{item.text}</p></a></li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">{t.home.featuresEyebrow}</p>
+    <h2 class="section-title">{t.home.featuresTitle}</h2>
+    <ul class="line-list">
+      {t.home.features.map((feature) => <li><h3>{feature.name}</h3><p>{feature.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>{t.home.ctaTitle} <em>{t.home.ctaAccent}</em></h2>
+    <p class="lead">{t.home.ctaText}</p>
+    <StoreButtons lang={lang} />
+    <p class="team">{t.home.team}: {team.join(" · ")}</p>
+  </section>
+</BaseLayout>

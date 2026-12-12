@@ -1,0 +1,11 @@
+---
+import type { Lang } from "../lib/i18n";
+import StoreButtons from "./StoreButtons.astro";
+
+interface Props { lang: Lang; title: string; text: string }
+const { lang, title, text } = Astro.props;
+---
+<aside class="app-banner">
+  <div><h2>{title}</h2><p>{text}</p></div>
+  <StoreButtons lang={lang} />
+</aside>

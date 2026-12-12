@@ -1,0 +1,140 @@
+{
+  "langName": "Español",
+  "otherLang": "English",
+  "unofficial": "App no oficial",
+  "skip": "Saltar al contenido",
+  "nav": { "stations": "Estaciones", "timetable": "Horarios", "fares": "Tarifas", "download": "Descargar", "home": "Inicio", "menu": "Navegación principal" },
+  "footer": {
+    "disclaimerTitle": "Aviso legal:",
+    "disclaimer": "Web y aplicación independientes, desarrolladas por terceros. No están afiliadas, asociadas ni conectadas oficialmente con el Metropolitano de Granada ni con el Consorcio de Transporte Metropolitano del Área de Granada.",
+    "privacy": "Política de privacidad",
+    "contact": "Contacto y soporte"
+  },
+  "store": { "google": "Disponible en Google Play", "apple": "Descárgalo en el App Store" },
+  "board": {
+    "title": "Próximos metros",
+    "station": "Estación",
+    "towards": { "Albolote": "Dirección Albolote", "Armilla": "Dirección Armilla" },
+    "arrivingAtTerminus": "Llegan a esta parada",
+    "now": "Llegando",
+    "minutes": "{n} min",
+    "empty": "Sin trenes previstos",
+    "loading": "Cargando tiempos…",
+    "live": "En directo",
+    "stale": "Datos sin actualizar",
+    "unavailable": "Ahora mismo no podemos mostrar los tiempos. Lo seguimos intentando.",
+    "unavailableShort": "Sin conexión",
+    "noScript": "Activa JavaScript para ver los próximos metros en tiempo real.",
+    "seeStation": "Ver la estación",
+    "statusNormal": "Servicio sin incidencias",
+    "statusIncident": "Aviso del servicio: {text}"
+  },
+  "home": {
+    "title": "Granada Metro App: próximos metros y horarios en tiempo real",
+    "description": "App gratuita y no oficial del Metro de Granada. Próximos metros en tiempo real en las 26 estaciones, horarios, tarifas y avisos de incidencias. Android e iOS.",
+    "eyebrow": "Metro de Granada en tiempo real",
+    "headline": "No pierdas el",
+    "headlineAccent": "tren.",
+    "badge": "App no oficial · 100% gratuita",
+    "intro": "Mira cuánto falta para tu metro antes de salir de casa. Tiempos en directo de las 26 estaciones, horarios, tarifas y avisos de incidencias en tu bolsillo.",
+    "stats": [
+      { "value": "+10.000", "label": "Descargas totales" },
+      { "value": "26", "label": "Estaciones cubiertas" },
+      { "value": "4,8 ★", "label": "Valoración media" }
+    ],
+    "featuresEyebrow": "Funcionalidades",
+    "featuresTitle": "Todo lo que necesitas",
+    "features": [
+      { "name": "Próximas salidas", "text": "Consulta cuándo pasa el siguiente tren en cualquier estación. Los tiempos se actualizan solos, sin recargar." },
+      { "name": "Mapa de la línea", "text": "Todas las estaciones entre Albolote y Armilla en el mapa, con la más cercana a ti siempre a mano." },
+      { "name": "Avisos de incidencias", "text": "Entérate de cortes, retrasos y cambios de servicio con notificaciones en tu móvil." },
+      { "name": "Saldo de tu tarjeta", "text": "En móviles compatibles con NFC, acerca tu tarjeta del Consorcio y mira cuánto saldo te queda." }
+    ],
+    "exploreEyebrow": "Sin instalar nada",
+    "exploreTitle": "Consulta en la web",
+    "explore": {
+      "stations": "Próximos metros en cada una de las 26 paradas.",
+      "timetable": "Primer y último metro, y frecuencia de paso por días.",
+      "fares": "Precio del billete, tarjetas y dónde comprarlas."
+    },
+    "ctaTitle": "El metro en tu",
+    "ctaAccent": "bolsillo",
+    "ctaText": "Sin publicidad y sin coste. Hecha con cariño por y para los usuarios del Metro de Granada.",
+    "team": "Hecho por"
+  },
+  "stations": {
+    "title": "Estaciones del Metro de Granada: las 26 paradas de la línea",
+    "description": "Lista de las 26 paradas del Metro de Granada, de Albolote a Armilla. Elige tu estación y mira los próximos metros en tiempo real.",
+    "heading": "Estaciones del Metro de Granada",
+    "intro": "La línea 1 recorre 26 paradas por Albolote, Maracena, Granada y Armilla. Elige la tuya para ver los próximos metros en directo.",
+    "underground": "Subterránea"
+  },
+  "station": {
+    "title": "Metro {name} (Granada): próximos metros en tiempo real",
+    "description": "Próximos metros en {name}, parada {position} de {total} del Metro de Granada, en {municipality}. Tiempos en directo, horarios y dónde comprar la tarjeta.",
+    "heading": "Metro {name}",
+    "intro": "{name} es la parada {position} de las {total} de la línea 1 del Metro de Granada, en el municipio de {municipality}.",
+    "introMiddle": "Está entre {previous} y {next}.",
+    "introFirst": "Es la cabecera norte de la línea; la siguiente parada es {next}.",
+    "introLast": "Es la cabecera sur de la línea; la parada anterior es {previous}.",
+    "undergroundNote": "Es una estación subterránea: hay que validar la tarjeta al entrar y al salir.",
+    "surfaceNote": "Es una parada en superficie: la tarjeta se valida dentro del tren.",
+    "nearby": "Qué hay cerca",
+    "services": "Servicios",
+    "serviceNames": { "office": "Oficina de Atención al Cliente", "bikes": "Aparcamiento seguro para bicicletas", "parkRide": "Aparcamiento disuasorio para dejar el coche" },
+    "sellPoints": "Dónde comprar la Tarjeta del Consorcio",
+    "sellPointsIntro": "Establecimientos más cercanos a la parada, con la distancia en línea recta.",
+    "metres": "a unos {n} m",
+    "hours": "Horario en {name}",
+    "hoursText": "Los metros salen de las cabeceras (Albolote y Armilla) desde las 06:30 hasta las 23:00, y hasta las 02:00 los viernes, sábados y vísperas de festivo. En las paradas intermedias pasan unos minutos después.",
+    "hoursLink": "Ver horarios y frecuencias",
+    "map": "Ver en el mapa",
+    "previous": "Parada anterior",
+    "next": "Parada siguiente",
+    "ctaTitle": "Lleva {name} en el móvil",
+    "ctaText": "Guarda la estación en favoritos y recibe avisos de incidencias con la app gratuita."
+  },
+  "timetable": {
+    "title": "Horario del Metro de Granada: primer y último metro y frecuencias",
+    "description": "Horario del Metro de Granada: de 06:30 a 23:00, y hasta las 02:00 viernes, sábados y vísperas de festivo. Consulta la frecuencia de paso por día y franja.",
+    "heading": "Horario del Metro de Granada",
+    "intro": "El Metro de Granada funciona todos los días desde las 06:30. El último metro sale a las 23:00, o a las 02:00 los viernes, sábados y vísperas de festivo.",
+    "terminals": "Son horas de salida desde las cabeceras, Albolote y Armilla. En las demás paradas el metro pasa unos minutos después.",
+    "day": "Día", "first": "Primera salida", "last": "Última salida", "slot": "Franja", "every": "Frecuencia",
+    "hoursTitle": "Primer y último metro",
+    "frequencyTitle": "Cada cuánto pasa el metro",
+    "days": { "monThu": "Lunes a jueves", "friEve": "Viernes y vísperas de festivo", "sat": "Sábados", "sunHol": "Domingos y festivos" },
+    "specialTitle": "Días especiales",
+    "special": ["Partidos de fútbol: refuerzos parciales.", "Virgen de las Angustias: refuerzos hasta las 23:00."],
+    "live": "¿Quieres saber cuánto falta ahora mismo? Elige tu estación."
+  },
+  "fares": {
+    "title": "Precio del Metro de Granada: billetes, tarjetas y bonos",
+    "description": "Cuánto cuesta el Metro de Granada: billete sencillo 1,35 €, viaje con monedero o Tarjeta del Consorcio 0,49 € y bono de 30 días. Tarjetas y dónde comprarlas.",
+    "heading": "Tarifas del Metro de Granada",
+    "intro": "El billete sencillo cuesta 1,35 €. Con saldo en el monedero o con la Tarjeta del Consorcio, cada viaje sale a 0,49 €. El billete se carga en una tarjeta, que se paga aparte.",
+    "faresTitle": "Precio por viaje y bonos",
+    "cardsTitle": "Tarjetas",
+    "name": "Título", "price": "Precio", "details": "Condiciones",
+    "discount": "Precio con descuento temporal (Real Decreto-ley 1/2025).",
+    "items": {
+      "single": { "name": "Univiaje (billete sencillo)", "text": "Hasta 9 viajes o viajeros juntos. Se carga en la tarjeta flexible." },
+      "return": { "name": "Ida y vuelta", "text": "Hasta 8 viajes o 4 viajeros juntos. Se carga en la tarjeta flexible." },
+      "wallet": { "name": "Monedero", "text": "Precio por viaje, hasta 15 viajeros juntos. Recarga mínima de 5 €. En tarjeta flexible o rígida." },
+      "consorcio": { "name": "Tarjeta del Consorcio", "text": "Precio por viaje. Se recarga en estancos, quioscos y máquinas del metro." },
+      "tourist": { "name": "Tarjeta turística de 1 día", "text": "Viajes ilimitados el día de la compra, para una persona. También para 2, 3 y 5 días." },
+      "pass30": { "name": "Bono 30 días", "text": "Viajes ilimitados durante 30 días desde la primera validación. Personal, en tarjeta rígida y con solicitud previa." }
+    },
+    "cards": {
+      "flexible": { "name": "Tarjeta flexible", "text": "Sin contacto y reutilizable. Caduca al año. Se compra en las máquinas del metro." },
+      "rigid": { "name": "Tarjeta rígida", "text": "Admite monedero y el bono de 30 días." },
+      "consorcio": { "name": "Tarjeta del Consorcio", "text": "Se compra en quioscos y estancos. Mira los más cercanos en la página de tu estación." }
+    },
+    "seePoint": "Consultar en el punto de venta",
+    "time": "Cada viaje dura como máximo 90 minutos desde la validación de entrada."
+  },
+  "checked": "Datos comprobados el {date} en la",
+  "officialSite": "web oficial del Metropolitano de Granada",
+  "checkedEnd": "Pueden cambiar sin previo aviso.",
+  "notFound": { "title": "Página no encontrada", "text": "Esta parada no existe. Vuelve al inicio o elige una estación." }
+}

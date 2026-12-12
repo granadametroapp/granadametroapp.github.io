@@ -1,0 +1,437 @@
+[
+  {
+    "id": "101",
+    "slug": "albolote",
+    "name": "Albolote",
+    "municipality": "Albolote",
+    "lat": 37.228074,
+    "lon": -3.653268,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": [
+      "office",
+      "bikes"
+    ]
+  },
+  {
+    "id": "102",
+    "slug": "juncaril",
+    "name": "Juncaril",
+    "municipality": "Albolote",
+    "lat": 37.222492,
+    "lon": -3.64581,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": [
+      "parkRide"
+    ]
+  },
+  {
+    "id": "103",
+    "slug": "vicuna",
+    "name": "Vicuña",
+    "municipality": "Maracena",
+    "lat": 37.214136,
+    "lon": -3.63703,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "104",
+    "slug": "anfiteatro",
+    "name": "Anfiteatro",
+    "municipality": "Maracena",
+    "lat": 37.211046,
+    "lon": -3.6342,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "105",
+    "slug": "maracena",
+    "name": "Maracena",
+    "municipality": "Maracena",
+    "lat": 37.207182,
+    "lon": -3.630402,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "106",
+    "slug": "cerrillo-de-maracena",
+    "name": "Cerrillo de Maracena",
+    "municipality": "Granada",
+    "lat": 37.201458,
+    "lon": -3.624452,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "107",
+    "slug": "jaen",
+    "name": "Jaén",
+    "municipality": "Granada",
+    "lat": 37.20408,
+    "lon": -3.617204,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Recinto ferial (Feria del Corpus, en junio)"
+      ],
+      "en": [
+        "Fairground (Corpus fair, in June)"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "108",
+    "slug": "estacion-de-autobuses",
+    "name": "Estación de Autobuses",
+    "municipality": "Granada",
+    "lat": 37.19993,
+    "lon": -3.613131,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Estación de Autobuses de Granada"
+      ],
+      "en": [
+        "Granada bus station"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "109",
+    "slug": "argentinita",
+    "name": "Argentinita",
+    "municipality": "Granada",
+    "lat": 37.195917,
+    "lon": -3.615488,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "110",
+    "slug": "luis-amador",
+    "name": "Luis Amador",
+    "municipality": "Granada",
+    "lat": 37.192021,
+    "lon": -3.615037,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "111",
+    "slug": "villarejo",
+    "name": "Villarejo",
+    "municipality": "Granada",
+    "lat": 37.188832,
+    "lon": -3.614677,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "112",
+    "slug": "caleta",
+    "name": "Caleta",
+    "municipality": "Granada",
+    "lat": 37.186428,
+    "lon": -3.609042,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Hospital Universitario Virgen de las Nieves",
+        "Juzgados de La Caleta",
+        "Plaza de Toros"
+      ],
+      "en": [
+        "Virgen de las Nieves University Hospital",
+        "La Caleta courts",
+        "Bullring (also a concert venue)"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "113",
+    "slug": "estacion-de-ferrocarril",
+    "name": "Estación de Ferrocarril",
+    "municipality": "Granada",
+    "lat": 37.183259,
+    "lon": -3.608307,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Estación de Ferrocarril de Granada"
+      ],
+      "en": [
+        "Granada railway station"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "114",
+    "slug": "universidad",
+    "name": "Universidad",
+    "municipality": "Granada",
+    "lat": 37.180897,
+    "lon": -3.608613,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Campus de Fuentenueva (Universidad de Granada)",
+        "Real Monasterio de San Jerónimo"
+      ],
+      "en": [
+        "Fuentenueva campus (University of Granada)",
+        "Royal Monastery of San Jerónimo"
+      ]
+    },
+    "services": [
+      "bikes"
+    ]
+  },
+  {
+    "id": "115",
+    "slug": "mendez-nunez",
+    "name": "Méndez Núñez",
+    "municipality": "Granada",
+    "lat": 37.176612,
+    "lon": -3.609754,
+    "underground": true,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "116",
+    "slug": "recogidas",
+    "name": "Recogidas",
+    "municipality": "Granada",
+    "lat": 37.170112,
+    "lon": -3.605783,
+    "underground": true,
+    "pointsOfInterest": {
+      "es": [
+        "Zona comercial y de ocio del centro de Granada"
+      ],
+      "en": [
+        "Shops and leisure in Granada city centre"
+      ]
+    },
+    "services": [
+      "office"
+    ]
+  },
+  {
+    "id": "117",
+    "slug": "alcazar-genil",
+    "name": "Alcázar Genil",
+    "municipality": "Granada",
+    "lat": 37.164115,
+    "lon": -3.602141,
+    "underground": true,
+    "pointsOfInterest": {
+      "es": [
+        "Parque de las Ciencias (a unos 500 metros)",
+        "Restos arqueológicos de la estación Alcázar Genil"
+      ],
+      "en": [
+        "Parque de las Ciencias science museum (about 500 metres away)",
+        "Archaeological remains in Alcázar Genil station"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "118",
+    "slug": "hipica",
+    "name": "Hípica",
+    "municipality": "Granada",
+    "lat": 37.160748,
+    "lon": -3.596624,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "119",
+    "slug": "andres-segovia",
+    "name": "Andrés Segovia",
+    "municipality": "Granada",
+    "lat": 37.158215,
+    "lon": -3.595427,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "120",
+    "slug": "palacio-de-deportes",
+    "name": "Palacio de Deportes",
+    "municipality": "Granada",
+    "lat": 37.154132,
+    "lon": -3.592752,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Palacio Municipal de los Deportes"
+      ],
+      "en": [
+        "Palacio Municipal de los Deportes sports arena"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "121",
+    "slug": "nuevo-los-carmenes",
+    "name": "Nuevo Los Cármenes",
+    "municipality": "Granada",
+    "lat": 37.15109,
+    "lon": -3.596243,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Estadio Nuevo Los Cármenes (Granada CF)"
+      ],
+      "en": [
+        "Nuevo Los Cármenes stadium (Granada CF)"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "122",
+    "slug": "dilar",
+    "name": "Dílar",
+    "municipality": "Granada",
+    "lat": 37.149224,
+    "lon": -3.600994,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "123",
+    "slug": "parque-tecnologico",
+    "name": "Parque Tecnológico",
+    "municipality": "Granada",
+    "lat": 37.149019,
+    "lon": -3.606892,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Parque Tecnológico de la Salud (PTS)",
+        "Hospital Universitario Clínico San Cecilio",
+        "Facultades de Medicina y de Ciencias de la Salud (UGR)"
+      ],
+      "en": [
+        "PTS health sciences park",
+        "San Cecilio University Hospital",
+        "UGR faculties of Medicine and Health Sciences"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "124",
+    "slug": "sierra-nevada",
+    "name": "Sierra Nevada",
+    "municipality": "Armilla",
+    "lat": 37.144007,
+    "lon": -3.614064,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Zona comercial y de ocio"
+      ],
+      "en": [
+        "Shopping and leisure area"
+      ]
+    },
+    "services": []
+  },
+  {
+    "id": "125",
+    "slug": "fernando-de-los-rios",
+    "name": "Fernando de los Ríos",
+    "municipality": "Armilla",
+    "lat": 37.147524,
+    "lon": -3.620821,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [],
+      "en": []
+    },
+    "services": []
+  },
+  {
+    "id": "126",
+    "slug": "armilla",
+    "name": "Armilla",
+    "municipality": "Armilla",
+    "lat": 37.143743,
+    "lon": -3.627037,
+    "underground": false,
+    "pointsOfInterest": {
+      "es": [
+        "Ayuntamiento de Armilla"
+      ],
+      "en": [
+        "Armilla town hall"
+      ]
+    },
+    "services": [
+      "bikes"
+    ]
+  }
+]
