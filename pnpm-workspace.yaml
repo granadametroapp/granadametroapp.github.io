@@ -1,0 +1,5 @@
+# pnpm downloads this Node version for the project's scripts, so the system Node can differ.
+useNodeVersion: 24.24.0
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

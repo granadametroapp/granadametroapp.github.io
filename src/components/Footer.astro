@@ -1,0 +1,20 @@
+---
+import { useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+---
+<footer class="site-footer">
+  <p class="disclaimer"><strong>{t.footer.disclaimerTitle}</strong> {t.footer.disclaimer}</p>
+  <nav class="footer-links" aria-label="Granada Metro App">
+    <a href={routeFor("home", lang)}>{t.nav.home}</a>
+    <a href={routeFor("stations", lang)}>{t.nav.stations}</a>
+    <a href={routeFor("timetable", lang)}>{t.nav.timetable}</a>
+    <a href={routeFor("fares", lang)}>{t.nav.fares}</a>
+    <a href="/privacidad.html">{t.footer.privacy}</a>
+    <a href="/form.html">{t.footer.contact}</a>
+  </nav>
+  <p class="copyright">&copy; {new Date().getFullYear()} Metro Granada Team · {t.unofficial}</p>
+</footer>

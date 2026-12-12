@@ -1,0 +1,8 @@
+---
+import { formatDate, fill, useText, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; date: string; source: string }
+const { lang, date, source } = Astro.props;
+const t = useText(lang);
+---
+<p class="checked">{fill(t.checked, { date: formatDate(date, lang) })} <a href={source}>{t.officialSite}</a>. {t.checkedEnd}</p>

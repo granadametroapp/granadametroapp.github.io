@@ -1,0 +1,26 @@
+---
+import { useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+
+interface Props { lang: Lang; otherLangPath: string }
+const { lang, otherLangPath } = Astro.props;
+const t = useText(lang);
+const links = (["stations", "timetable", "fares"] as const).map((page) => ({ href: routeFor(page, lang), label: t.nav[page] }));
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="brand" href={routeFor("home", lang)}>
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span class="brand-name">Granada Metro App</span>
+    <span class="brand-note">{t.unofficial}</span>
+  </a>
+  <nav class="site-nav" aria-label={t.nav.menu}>
+    {links.map((link) => <a href={link.href} aria-current={current.startsWith(link.href) ? "page" : undefined}>{link.label}</a>)}
+  </nav>
+  <div class="header-actions">
+    <a href={otherLangPath} lang={lang === "es" ? "en" : "es"} hreflang={lang === "es" ? "en" : "es"} aria-label={t.otherLang}>
+      <span class="lang-long">{t.otherLang}</span><span class="lang-short">{lang === "es" ? "EN" : "ES"}</span>
+    </a>
+    <a class="button" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+  </div>
+</header>

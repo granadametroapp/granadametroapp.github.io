@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+import { stations } from "../lib/stations";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+---
+<BaseLayout lang={lang} page="stations" title={t.stations.title} description={t.stations.description}>
+  <div class="page">
+    <h1 class="page-title">{t.stations.heading}</h1>
+    <p class="lead">{t.stations.intro}</p>
+    <ol class="station-line">
+      {stations.map((s) => (
+        <li>
+          <a href={routeFor("station", lang, s.slug)}>
+            <span class="station-name">{s.name}</span>
+            <span class="station-meta">{s.municipality}{s.underground && ` · ${t.stations.underground}`}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

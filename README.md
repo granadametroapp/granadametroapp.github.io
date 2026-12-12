@@ -1,4 +1,30 @@
-# granadametroapp.github.io
+# granadametro.com
 
-- [Politica de Privacidad](privacidad.html)
-- [Formulario de Contacto](form.html)
+Web de la app no oficial del Metro de Granada. Está hecha con [Astro](https://astro.build) y se publica como HTML estático en GitHub Pages.
+
+## Desarrollo
+
+```bash
+pnpm install       # descarga también la versión de Node del proyecto
+pnpm dev           # servidor local
+pnpm check         # tipos
+pnpm test          # tests unitarios
+pnpm build && pnpm test:dist   # compila y revisa metadatos, sitemap y enlaces
+pnpm test:e2e      # tests en navegador, después de compilar
+```
+
+En local, el tablero en directo funciona por WebSocket. El respaldo REST y el estado del servicio solo responden a los orígenes de `CORS_ORIGINS` en `movgr-api`.
+
+## Dónde está cada cosa
+
+- `src/views/`: contenido de cada página, compartido por los dos idiomas. `src/pages/` solo define las URLs.
+- `src/i18n/`: textos en español e inglés, con las mismas claves.
+- `src/data/stations.json` y `sellPoints.json`: copiados de `MetroGranadaApp/data`.
+- `src/data/schedule.json` y `fares.json`: copiados a mano de la web oficial. Al revisarlos, actualiza `checkedOn`. Algunos precios y horas también aparecen en los textos de `src/i18n/`.
+- `src/lib/metroLiveConnection.js`: copia de la conexión en directo de la app.
+
+La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
+
+## Publicación
+
+Al hacer push a `prod`, GitHub Actions compila, prueba y publica la web. En *Settings → Pages*, el origen debe ser **GitHub Actions**.

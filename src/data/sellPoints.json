@@ -1,0 +1,1164 @@
+[
+  {
+    "name": "Fierecillas todo para su macota",
+    "address": "Calle Doctor Barranquer, 6",
+    "town": "Albolote",
+    "lat": 37.230057,
+    "lon": -3.655025
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Granada, 27",
+    "town": "Albolote",
+    "lat": 37.229283,
+    "lon": -3.655294
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 4",
+    "town": "Albolote",
+    "lat": 37.231436,
+    "lon": -3.657214
+  },
+  {
+    "name": "Expendeduria N1 Loterías",
+    "address": "Calle Pensamiento, 3",
+    "town": "El Chaparral (Albolote)",
+    "lat": 37.255598,
+    "lon": -3.656944
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Santa Ana, 2",
+    "town": "Alfacar",
+    "lat": 37.238093,
+    "lon": -3.56631
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza de España, 3",
+    "town": "Alhendín",
+    "lat": 37.108118,
+    "lon": -3.645468
+  },
+  {
+    "name": "Kiosko",
+    "address": "Avenida de Poniente, 27 Bajo",
+    "town": "Armilla",
+    "lat": 37.143071,
+    "lon": -3.629881
+  },
+  {
+    "name": "Estanco Armilla N1",
+    "address": "Calle Real de Motril, 21",
+    "town": "Armilla",
+    "lat": 37.142994,
+    "lon": -3.625971
+  },
+  {
+    "name": "Tabacos",
+    "address": "Calle San Miguel, 33",
+    "town": "Armilla",
+    "lat": 37.145029,
+    "lon": -3.621949
+  },
+  {
+    "name": "Estanco Marian",
+    "address": "Calle Sevilla, 2",
+    "town": "Armilla",
+    "lat": 37.139844,
+    "lon": -3.62511
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Andalucia, 39",
+    "town": "Atarfe",
+    "lat": 37.222996,
+    "lon": -3.687402
+  },
+  {
+    "name": "Estanco N1 Maria Victoria",
+    "address": "Avenida Andalucia, 2",
+    "town": "Atarfe",
+    "lat": 37.2228687,
+    "lon": -3.6896215
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Vicente Alexandre, 2 Bajo B",
+    "town": "Atarfe",
+    "lat": 37.2209758,
+    "lon": -3.6896115
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Gonzalvez, 9",
+    "town": "Atarfe",
+    "lat": 37.224898,
+    "lon": -3.686903
+  },
+  {
+    "name": "Estanco Ascensión",
+    "address": "Plaza Alta, 26",
+    "town": "Beas de Granada",
+    "lat": 37.2185543,
+    "lon": -3.4811574
+  },
+  {
+    "name": "Estanco Cájar",
+    "address": "Calle Campanario, 14",
+    "town": "Cájar",
+    "lat": 37.133015,
+    "lon": -3.570544
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Mariana Pineda, 5",
+    "town": "Calicasas",
+    "lat": 37.272747,
+    "lon": -3.615603
+  },
+  {
+    "name": "Libreria",
+    "address": "Calle Carrera de la Virgen, 44",
+    "town": "Chauchina",
+    "lat": 37.199777,
+    "lon": -3.772516
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Ramon y Cajal, 16",
+    "town": "Chauchina",
+    "lat": 37.202142,
+    "lon": -3.770485
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 2",
+    "town": "Castillo De Tajarja (Chimeneas)",
+    "lat": 37.11723,
+    "lon": -3.87819
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Iglesia, 2",
+    "town": "Chimeneas",
+    "lat": 37.132462,
+    "lon": -3.8217
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle San Ramon, 58",
+    "town": "Churriana de la Vega",
+    "lat": 37.145871,
+    "lon": -3.645273
+  },
+  {
+    "name": "Estanco Churriana de la Vega 2",
+    "address": "Carretera de Alhama, 8",
+    "town": "Churriana de la Vega",
+    "lat": 37.142731,
+    "lon": -3.632988
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Lopez de los Rios, 5",
+    "town": "Cijuela",
+    "lat": 37.199706,
+    "lon": -3.810046
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Llanete, 7",
+    "town": "Cogollos Vega",
+    "lat": 37.27512,
+    "lon": -3.572471
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Virgen de la Cabeza, 1",
+    "town": "Colomera",
+    "lat": 37.369818,
+    "lon": -3.712871
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Lavadero, 8",
+    "town": "Cúllar Vega",
+    "lat": 37.154295,
+    "lon": -3.671703
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Cristo de la Vera Cruz, 7",
+    "town": "Deifontes",
+    "lat": 37.325592,
+    "lon": -3.595295
+  },
+  {
+    "name": "El rincón de las chuches",
+    "address": "Calle Menorca, 12",
+    "town": "Deifontes",
+    "lat": 37.326453,
+    "lon": -3.592249
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Agua, 17",
+    "town": "Dílar",
+    "lat": 37.075047,
+    "lon": -3.602807
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Garcia Lorca, 2",
+    "town": "Dúrcal",
+    "lat": 36.987856,
+    "lon": -3.565373
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Huelma, 10",
+    "town": "Escúzar",
+    "lat": 37.062487,
+    "lon": -3.762043
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Antonio Machado, 4",
+    "town": "Fuente Vaqueros",
+    "lat": 37.219768,
+    "lon": -3.784107
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 59",
+    "town": "Gójar",
+    "lat": 37.103722,
+    "lon": -3.603902
+  },
+  {
+    "name": "Libreria Alhambra",
+    "address": "Calle San Luis, 7 (Barrió)",
+    "town": "Gójar",
+    "lat": 37.102431,
+    "lon": -3.603681
+  },
+  {
+    "name": "Estanco",
+    "address": "Carretera de Malaga, 111",
+    "town": "Bobadilla (Granada)",
+    "lat": 37.191753,
+    "lon": -3.643752
+  },
+  {
+    "name": "Estanco Cerrillo de Maracena",
+    "address": "Avenida de Maracena, 142",
+    "town": "Cerrillo de Maracena (Granada)",
+    "lat": 37.202927,
+    "lon": -3.626115
+  },
+  {
+    "name": "Estanco",
+    "address": "Andrés Segovia, 37",
+    "town": "Granada",
+    "lat": 37.162868,
+    "lon": -3.594493
+  },
+  {
+    "name": "Kiosko",
+    "address": "Avenida de las Fuerzas Armadas, 2",
+    "town": "Granada",
+    "lat": 37.188501,
+    "lon": -3.609096
+  },
+  {
+    "name": "Kiosko",
+    "address": "Avenida Madrid, 78",
+    "town": "Granada",
+    "lat": 37.189443,
+    "lon": -3.605619
+  },
+  {
+    "name": "Autoventa Consorcio",
+    "address": "Avenida de Juan Pablo II, nº 33",
+    "town": "Granada",
+    "lat": 37.19982,
+    "lon": -3.613501
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Dilar, 143",
+    "town": "Granada",
+    "lat": 37.149985,
+    "lon": -3.601514
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Dilar, 40",
+    "town": "Granada",
+    "lat": 37.15713,
+    "lon": -3.60023
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida America, 53",
+    "town": "Granada",
+    "lat": 37.160238,
+    "lon": -3.592642
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Cervantes, 17",
+    "town": "Granada",
+    "lat": 37.165062,
+    "lon": -3.588838
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Constitución, 29",
+    "town": "Granada",
+    "lat": 37.185862,
+    "lon": -3.608352
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Constitucion, 30",
+    "town": "Granada",
+    "lat": 37.185588,
+    "lon": -3.607004
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida de Cadiz, 10",
+    "town": "Granada",
+    "lat": 37.159831,
+    "lon": -3.600677
+  },
+  {
+    "name": "Kiosko",
+    "address": "Avenida de la Constitución, 41",
+    "town": "Granada",
+    "lat": 37.186739,
+    "lon": -3.610109
+  },
+  {
+    "name": "Kiosko",
+    "address": "Avenida de la Constitucion, 50",
+    "town": "Granada",
+    "lat": 37.186977,
+    "lon": -3.60957
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida de la Constitucion, 9",
+    "town": "Granada",
+    "lat": 37.183589,
+    "lon": -3.603639
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Dilar, 128",
+    "town": "Granada",
+    "lat": 37.151902,
+    "lon": -3.601119
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Dilar, 86",
+    "town": "Granada",
+    "lat": 37.154027,
+    "lon": -3.600895
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Italia, 2",
+    "town": "Granada",
+    "lat": 37.160518,
+    "lon": -3.597012
+  },
+  {
+    "name": "Estación de autobuses de Granada",
+    "address": "Avenida Juan Pablo Ii, 33 Estacion Autobuses Alsa",
+    "town": "Granada",
+    "lat": 37.199618,
+    "lon": -3.613846
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Madrid, 1",
+    "town": "Granada",
+    "lat": 37.184631,
+    "lon": -3.604456
+  },
+  {
+    "name": "Consorcio",
+    "address": "Calle Joaquina Eguaras, 2",
+    "town": "Granada",
+    "lat": 37.198298,
+    "lon": -3.606668
+  },
+  {
+    "name": "Autoventa Consorcio",
+    "address": "Calle Periodista Barrios Talavera, 1",
+    "town": "Granada",
+    "lat": 37.19606,
+    "lon": -3.628912
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Torre de los Abencerrajes, 1 local 4",
+    "town": "Granada",
+    "lat": 37.157561,
+    "lon": -3.586662
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Alfacar, 6",
+    "town": "Granada",
+    "lat": 37.195718,
+    "lon": -3.601233
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Ronda, 114",
+    "town": "Granada",
+    "lat": 37.17417,
+    "lon": -3.608111
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Ronda, 155",
+    "town": "Granada",
+    "lat": 37.181435,
+    "lon": -3.612785
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Ronda, 157, L-18",
+    "town": "Granada",
+    "lat": 37.183114,
+    "lon": -3.613826
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Ronda, 30",
+    "town": "Granada",
+    "lat": 37.165931,
+    "lon": -3.603084
+  },
+  {
+    "name": "Estanco",
+    "address": "Camino de Ronda, 53 - Local 2",
+    "town": "Granada",
+    "lat": 37.168187,
+    "lon": -3.604758
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Doctor Oloriz, 27",
+    "town": "Granada",
+    "lat": 37.189483,
+    "lon": -3.606487
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Gran Via de Colon, 22",
+    "town": "Granada",
+    "lat": 37.178093,
+    "lon": -3.598713
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Martinez Campos, 4",
+    "town": "Granada",
+    "lat": 37.170503,
+    "lon": -3.603032
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Acera del Darro, 50",
+    "town": "Granada",
+    "lat": 37.171141,
+    "lon": -3.598573
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Alhamar, 37",
+    "town": "Granada",
+    "lat": 37.168969,
+    "lon": -3.60333
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Ancha de Capuchinos, 34",
+    "town": "Granada",
+    "lat": 37.18629,
+    "lon": -3.603097
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Arabial, 116",
+    "town": "Granada",
+    "lat": 37.179886,
+    "lon": -3.613088
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Arabial, 78",
+    "town": "Granada",
+    "lat": 37.176171,
+    "lon": -3.610963
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Arzobispo Guerrero, 12",
+    "town": "Granada",
+    "lat": 37.192021,
+    "lon": -3.624145
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Carril del Picon, 11",
+    "town": "Granada",
+    "lat": 37.176935,
+    "lon": -3.605618
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Casillas del Prats, 12",
+    "town": "Granada",
+    "lat": 37.173585,
+    "lon": -3.60546
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Colcha, 3",
+    "town": "Granada",
+    "lat": 37.17615,
+    "lon": -3.596639
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Doctor Martin Lagos, 2",
+    "town": "Granada",
+    "lat": 37.171839,
+    "lon": -3.602712
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Emperatriz Eugenia, 17",
+    "town": "Granada",
+    "lat": 37.175399,
+    "lon": -3.607585
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Gran Capitan, 5-7 Local 001",
+    "town": "Granada",
+    "lat": 37.178763,
+    "lon": -3.603644
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Gran Vía, 52",
+    "town": "Granada",
+    "lat": 37.182026,
+    "lon": -3.600878
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Isaac Albeniz, 21",
+    "town": "Granada",
+    "lat": 37.188375,
+    "lon": -3.608103
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Joaquina Eguaras, 84",
+    "town": "Granada",
+    "lat": 37.20313,
+    "lon": -3.609535
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Martinez de la Rosa, 18",
+    "town": "Granada",
+    "lat": 37.177296,
+    "lon": -3.609739
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Mesones, 52",
+    "town": "Granada",
+    "lat": 37.175912,
+    "lon": -3.601109
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Mirlo, 3",
+    "town": "Granada",
+    "lat": 37.186037,
+    "lon": -3.610794
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Mulhacen, 24",
+    "town": "Granada",
+    "lat": 37.168056,
+    "lon": -3.601498
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Neptuno, 1",
+    "town": "Granada",
+    "lat": 37.170005,
+    "lon": -3.605983
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Nuestra Senora de la Salud, 11",
+    "town": "Granada",
+    "lat": 37.189911,
+    "lon": -3.612861
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Ovidio, 8 Local 1",
+    "town": "Granada",
+    "lat": 37.20066,
+    "lon": -3.615228
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Paseo de los Basilios, 1",
+    "town": "Granada",
+    "lat": 37.168042,
+    "lon": -3.595311
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Periodista Francisco Giles Jiménez, 4",
+    "town": "Granada",
+    "lat": 37.200609,
+    "lon": -3.601867
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Periodista Jose Maria Carulla, Local-2",
+    "town": "Granada",
+    "lat": 37.195306,
+    "lon": -3.622328
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Poeta Manuel Gongora, 3",
+    "town": "Granada",
+    "lat": 37.167031,
+    "lon": -3.5955
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Profesor Francisco Dalmau, Bajo 15-17",
+    "town": "Granada",
+    "lat": 37.199397,
+    "lon": -3.609265
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Recogidas 48",
+    "town": "Granada",
+    "lat": 37.171022,
+    "lon": -3.604311
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Recogidas, 8",
+    "town": "Granada",
+    "lat": 37.172873,
+    "lon": -3.600944
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Reyes Católicos, 47",
+    "town": "Granada",
+    "lat": 37.175684,
+    "lon": -3.597899
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle San Anτον, 60",
+    "town": "Granada",
+    "lat": 37.168645,
+    "lon": -3.59942
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle San Juan de Dios, 32",
+    "town": "Granada",
+    "lat": 37.181121,
+    "lon": -3.602527
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Sanchez Cozar, 1",
+    "town": "Granada",
+    "lat": 37.178756,
+    "lon": -3.595458
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Virgen del Monte, 5",
+    "town": "Granada",
+    "lat": 37.190249,
+    "lon": -3.626122
+  },
+  {
+    "name": "Estanco",
+    "address": "Carretera Badajoz Mercagranadad Km436",
+    "town": "Granada",
+    "lat": 37.203046,
+    "lon": -3.661387
+  },
+  {
+    "name": "Estanco",
+    "address": "Carretera de la Sierra, 24",
+    "town": "Granada",
+    "lat": 37.166778,
+    "lon": -3.586291
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Federico Mayo, 24",
+    "town": "Granada",
+    "lat": 37.153371,
+    "lon": -3.602186
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza del Campillo, 1",
+    "town": "Granada",
+    "lat": 37.172218,
+    "lon": -3.59839
+  },
+  {
+    "name": "Estanco",
+    "address": "Puentezuelas-26",
+    "town": "Granada",
+    "lat": 37.174384,
+    "lon": -3.602304
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Ordesa, 96",
+    "town": "Lancha de Cenes (Granada)",
+    "lat": 37.162396,
+    "lon": -3.551731
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida de Andalucia 17",
+    "town": "Güevéjar",
+    "lat": 37.256989,
+    "lon": -3.598012
+  },
+  {
+    "name": "Kiosko",
+    "address": "Plaza de la Constitucion, 7",
+    "town": "Güevéjar",
+    "lat": 37.25694,
+    "lon": -3.597346
+  },
+  {
+    "name": "Comercio",
+    "address": "Carretera de Murcia, 68",
+    "town": "Huétor Santillán",
+    "lat": 37.222141,
+    "lon": -3.513296
+  },
+  {
+    "name": "Libreria",
+    "address": "Calle Canadilla, 5",
+    "town": "Huétor Vega",
+    "lat": 37.147087,
+    "lon": -3.571078
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Pedro Jimenez, 5 (Local)",
+    "town": "Huétor Vega",
+    "lat": 37.148217,
+    "lon": -3.564608
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Real, 20",
+    "town": "Huétor Vega",
+    "lat": 37.144728,
+    "lon": -3.570637
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Sierra Nevada, 11",
+    "town": "Huétor Vega",
+    "lat": 37.145184,
+    "lon": -3.568575
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Constitucion, 1",
+    "town": "Huétor Vega",
+    "lat": 37.149219,
+    "lon": -3.572626
+  },
+  {
+    "name": "Estanco",
+    "address": "Capitan Fernandez, 13",
+    "town": "Alomartes (Illora)",
+    "lat": 37.260365,
+    "lon": -3.912784
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Horno, 6",
+    "town": "Brácana (Illora)",
+    "lat": 37.225959,
+    "lon": -3.94461
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Ancha, 1",
+    "town": "Escóznar (Illora)",
+    "lat": 37.239245,
+    "lon": -3.846647
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 32",
+    "town": "Escóznar (Illora)",
+    "lat": 37.238515,
+    "lon": -3.844546
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Olivo, 8",
+    "town": "Illora",
+    "lat": 37.285718,
+    "lon": -3.875676
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza 1º de Mayo",
+    "town": "Tocón (Illora)",
+    "lat": 37.237457,
+    "lon": -3.967637
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Rector Marin Ocete, 7",
+    "town": "Jun",
+    "lat": 37.22173,
+    "lon": -3.595033
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Concepcion, 2",
+    "town": "La Malahá",
+    "lat": 37.101255,
+    "lon": -3.722708
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Garcia Lorca, 2",
+    "town": "La Zubia",
+    "lat": 37.119588,
+    "lon": -3.584345
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 58",
+    "town": "Láchar",
+    "lat": 37.196301,
+    "lon": -3.834199
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real de Malaga, 8",
+    "town": "Gabia Grande (Las Gabias)",
+    "lat": 37.135809,
+    "lon": -3.66791
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Progreso, 3 - Bloq. 2 (Local 2)",
+    "town": "Gabia Grande (Las Gabias)",
+    "lat": 37.136952,
+    "lon": -3.667251
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Real de Malaga, 53",
+    "town": "Gabia Grande (Las Gabias)",
+    "lat": 37.133429,
+    "lon": -3.670808
+  },
+  {
+    "name": "Libreria",
+    "address": "Avenida San Miguel, 52 Local 1",
+    "town": "Híjar (Las Gabias)",
+    "lat": 37.138148,
+    "lon": -3.667933
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Generalife, 64",
+    "town": "Maracena",
+    "lat": 37.207496,
+    "lon": -3.639216
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Encrucijada, 2",
+    "town": "Maracena",
+    "lat": 37.20698,
+    "lon": -3.634347
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Ermita, 14",
+    "town": "Maracena",
+    "lat": 37.206166,
+    "lon": -3.631995
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza de España, 1",
+    "town": "Moclín",
+    "lat": 37.339975,
+    "lon": -3.78585
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Nueva, 12",
+    "town": "Olivares (Moclín)",
+    "lat": 37.331797,
+    "lon": -3.766054
+  },
+  {
+    "name": "Estanco",
+    "address": "Plaza Herreria, 2",
+    "town": "Puerto Lope (Moclín)",
+    "lat": 37.335687,
+    "lon": -3.831796
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Madrid, 44",
+    "town": "Barrio de la Vega (Monachil)",
+    "lat": 37.13451,
+    "lon": -3.559704
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Emilio Aragon, 3",
+    "town": "Monachil",
+    "lat": 37.131959,
+    "lon": -3.540955
+  },
+  {
+    "name": "Kiosko",
+    "address": "Calle Madrid, 58, Local 5",
+    "town": "Monachil",
+    "lat": 37.13339,
+    "lon": -3.560441
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Pantoja, 7",
+    "town": "Nívar",
+    "lat": 37.25939,
+    "lon": -3.576697
+  },
+  {
+    "name": "Estanco",
+    "address": "Alta, 17",
+    "town": "Ogíjares",
+    "lat": 37.118191,
+    "lon": -3.610165
+  },
+  {
+    "name": "Libreria",
+    "address": "Calle Cruces, 21",
+    "town": "Ogíjares",
+    "lat": 37.116404,
+    "lon": -3.607936
+  },
+  {
+    "name": "Comercio",
+    "address": "Calle Real Baja, 9",
+    "town": "Ogíjares",
+    "lat": 37.12172,
+    "lon": -3.60677
+  },
+  {
+    "name": "Comercio",
+    "address": "Avenida Vizconde de Rias, 21 B",
+    "town": "Otura",
+    "lat": 37.090293,
+    "lon": -3.632051
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 2",
+    "town": "Otura",
+    "lat": 37.093493,
+    "lon": -3.634335
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida Andalucia, 59",
+    "town": "Padul",
+    "lat": 37.027073,
+    "lon": -3.634606
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida de Andalucia, 105",
+    "town": "Padul",
+    "lat": 37.026118,
+    "lon": -3.630843
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Pintor Velazquez, 3",
+    "town": "Peligros",
+    "lat": 37.231313,
+    "lon": -3.628024
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Iglesia, 8",
+    "town": "Pinos Genil",
+    "lat": 37.163078,
+    "lon": -3.50132
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle San Jose, 16",
+    "town": "Casanueva (Pinos Puente)",
+    "lat": 37.251372,
+    "lon": -3.745132
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 122",
+    "town": "Pinos Puente",
+    "lat": 37.251627,
+    "lon": -3.751788
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 129",
+    "town": "Pinos Puente",
+    "lat": 37.251692,
+    "lon": -3.748225
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Maria Luisa, 10",
+    "town": "Zujaira (Pinos Puente)",
+    "lat": 37.257853,
+    "lon": -3.806438
+  },
+  {
+    "name": "Libreria",
+    "address": "Avenida Huerta San Anton, 1",
+    "town": "Pulianas",
+    "lat": 37.217772,
+    "lon": -3.606565
+  },
+  {
+    "name": "Estanco",
+    "address": "Avenida de Jun, 2",
+    "town": "Pulianas",
+    "lat": 37.219018,
+    "lon": -3.604568
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Cuba, 7",
+    "town": "El Jau (Santa Fe)",
+    "lat": 37.196002,
+    "lon": -3.741661
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 16",
+    "town": "Santa Fe",
+    "lat": 37.196639,
+    "lon": -3.741826
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Calderon, 46",
+    "town": "Santa Fe",
+    "lat": 37.191072,
+    "lon": -3.716532
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Isabel la Catolica Nº 6",
+    "town": "Santa Fe",
+    "lat": 37.188809,
+    "lon": -3.718359
+  },
+  {
+    "name": "Comercio",
+    "address": "Plaza Pintor Vazquez, 1",
+    "town": "Santa Fe",
+    "lat": 37.186356,
+    "lon": -3.71824
+  },
+  {
+    "name": "Estanco",
+    "address": "Santa Fe de Bogota, 42",
+    "town": "Santa Fe",
+    "lat": 37.186091,
+    "lon": -3.722707
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Golondrinas",
+    "town": "Valderrubio",
+    "lat": 37.235447,
+    "lon": -3.818452
+  },
+  {
+    "name": "Libreria",
+    "address": "Calle Ancha, 15",
+    "town": "Ambroz (Vegas del Genil)",
+    "lat": 37.164818,
+    "lon": -3.662018
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real de Ambroz, 3",
+    "town": "Ambroz (Vegas del Genil)",
+    "lat": 37.16379,
+    "lon": -3.660737
+  },
+  {
+    "name": "Libreria",
+    "address": "Avenida de la Vega, 144",
+    "town": "Belicena (Vegas del Genil)",
+    "lat": 37.174979,
+    "lon": -3.689667
+  },
+  {
+    "name": "Estanco",
+    "address": "Calle Real, 60",
+    "town": "Belicena (Vegas del Genil)",
+    "lat": 37.171737,
+    "lon": -3.69117
+  }
+]

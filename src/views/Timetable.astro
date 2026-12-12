@@ -1,0 +1,46 @@
+---
+import Checked from "../components/Checked.astro";
+import schedule from "../data/schedule.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { locale, useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+import { stations } from "../lib/stations";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+const dayNames: Record<string, string> = t.timetable.days;
+const minutes = new Intl.NumberFormat(locale(lang));
+---
+<BaseLayout lang={lang} page="timetable" title={t.timetable.title} description={t.timetable.description}>
+  <div class="page prose">
+    <h1 class="page-title">{t.timetable.heading}</h1>
+    <p class="lead">{t.timetable.intro}</p>
+    <p>{t.timetable.terminals}</p>
+    <h2>{t.timetable.hoursTitle}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{t.timetable.day}</th><th scope="col">{t.timetable.first}</th><th scope="col">{t.timetable.last}</th></tr></thead>
+        <tbody>{schedule.days.map((day) => <tr><th scope="row">{dayNames[day.id]}</th><td>{day.first}</td><td>{day.last}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h2>{t.timetable.frequencyTitle}</h2>
+    <div class="frequency-grid">
+      {schedule.days.map((day) => (
+        <section>
+          <h3>{dayNames[day.id]}</h3>
+          <table>
+            <thead><tr><th scope="col">{t.timetable.slot}</th><th scope="col">{t.timetable.every}</th></tr></thead>
+            <tbody>{day.frequencies.map(([from, to, every]) => <tr><th scope="row">{from} – {to}</th><td>{minutes.format(Number(every))} min</td></tr>)}</tbody>
+          </table>
+        </section>
+      ))}
+    </div>
+    <h2>{t.timetable.specialTitle}</h2>
+    <ul>{t.timetable.special.map((item) => <li>{item}</li>)}</ul>
+    <Checked lang={lang} date={schedule.checkedOn} source={schedule.source} />
+    <h2>{t.board.title}</h2>
+    <p>{t.timetable.live}</p>
+    <ul class="chips">{stations.map((s) => <li><a href={routeFor("station", lang, s.slug)}>{s.name}</a></li>)}</ul>
+  </div>
+</BaseLayout>
