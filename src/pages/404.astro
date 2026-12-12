@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useText } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+const t = useText("es");
+const en = useText("en");
+---
+<BaseLayout lang="es" path="/404.html" title={t.notFound.title} description={t.notFound.text} noindex>
+  <div class="page prose">
+    <h1 class="page-title">{t.notFound.title}</h1>
+    <p class="lead">{t.notFound.text}</p>
+    <p><a href={routeFor("home", "es")}>{t.nav.home}</a> · <a href={routeFor("stations", "es")}>{t.nav.stations}</a></p>
+    <p lang="en">{en.notFound.text} <a href={routeFor("home", "en")}>{en.nav.home}</a> · <a href={routeFor("stations", "en")}>{en.nav.stations}</a></p>
+  </div>
+</BaseLayout>

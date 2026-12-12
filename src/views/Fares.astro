@@ -1,0 +1,50 @@
+---
+import AppBanner from "../components/AppBanner.astro";
+import Checked from "../components/Checked.astro";
+import fares from "../data/fares.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatPrice, useText, type Lang } from "../lib/i18n";
+import { routeFor } from "../lib/routes";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+const items: Record<string, { name: string; text: string }> = t.fares.items;
+const cards: Record<string, { name: string; text: string }> = t.fares.cards;
+---
+<BaseLayout lang={lang} page="fares" title={t.fares.title} description={t.fares.description}>
+  <div class="page prose">
+    <h1 class="page-title">{t.fares.heading}</h1>
+    <p class="lead">{t.fares.intro}</p>
+    <h2>{t.fares.faresTitle}</h2>
+    <div class="table-wrap">
+      <table class="fares">
+        <thead><tr><th scope="col">{t.fares.name}</th><th scope="col">{t.fares.price}</th><th scope="col">{t.fares.details}</th></tr></thead>
+        <tbody>
+          {fares.fares.map((fare) => (
+            <tr>
+              <th scope="row">{items[fare.id].name}</th>
+              <td class="price">{formatPrice(fare.price, lang)}{fare.discounted && "*"}</td>
+              <td>{items[fare.id].text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>* {t.fares.discount}</p>
+    <p>{t.fares.time}</p>
+    <h2>{t.fares.cardsTitle}</h2>
+    <ul class="cards">
+      {fares.cards.map((card) => (
+        <li class="card">
+          <h3>{cards[card.id].name}</h3>
+          <p class="price">{card.price === null ? t.fares.seePoint : formatPrice(card.price, lang)}</p>
+          <p>{cards[card.id].text}</p>
+        </li>
+      ))}
+    </ul>
+    <p><a href={routeFor("stations", lang)}>{t.stations.heading}</a></p>
+    <Checked lang={lang} date={fares.checkedOn} source={fares.source} />
+    <AppBanner lang={lang} title={t.home.features[3].name} text={t.home.features[3].text} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout lang="es" path="/form.html" title="Contacto y soporte | Granada Metro App" description="Escríbenos si tienes dudas, sugerencias o has encontrado un fallo en la app no oficial del Metro de Granada.">
+  <div class="page prose">
+    <h1 class="page-title">Contacto y soporte</h1>
+    <p class="lead">¿Tienes dudas, sugerencias o has encontrado un fallo en la app? Escríbenos.</p>
+    <p>No somos Metropolitano de Granada: para objetos perdidos, tarjetas o reclamaciones del servicio, contacta con <a href="https://metropolitanogranada.es/">la web oficial</a>.</p>
+    <form class="contact" action="https://submit-form.com/wG8d1JOyK" method="POST">
+      <label for="email">Correo de contacto</label>
+      <input type="email" id="email" name="email" autocomplete="email" required />
+      <label for="subject">Asunto</label>
+      <input type="text" id="subject" name="subject" required />
+      <label for="description">Descripción</label>
+      <textarea id="description" name="description" rows="6" required></textarea>
+      <p class="checked">Usamos estos datos solo para responderte. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p>
+      <button class="button" type="submit">Enviar</button>
+    </form>
+  </div>
+</BaseLayout>

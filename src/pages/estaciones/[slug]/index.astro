@@ -1,0 +1,8 @@
+---
+import { stations } from "../../../lib/stations";
+import StationPage from "../../../views/StationPage.astro";
+
+export const getStaticPaths = () => stations.map((station) => ({ params: { slug: station.slug }, props: { station } }));
+const { station } = Astro.props;
+---
+<StationPage lang="es" station={station} />

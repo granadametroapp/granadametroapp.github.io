@@ -1,0 +1,140 @@
+{
+  "langName": "English",
+  "otherLang": "Español",
+  "unofficial": "Unofficial app",
+  "skip": "Skip to content",
+  "nav": { "stations": "Stations", "timetable": "Timetable", "fares": "Fares", "download": "Download", "home": "Home", "menu": "Main navigation" },
+  "footer": {
+    "disclaimerTitle": "Legal notice:",
+    "disclaimer": "This website and app are independent, third-party projects. They are not affiliated, associated or officially connected with Metropolitano de Granada or the Granada transport consortium.",
+    "privacy": "Privacy policy (in Spanish)",
+    "contact": "Contact and support (in Spanish)"
+  },
+  "store": { "google": "Get it on Google Play", "apple": "Download on the App Store" },
+  "board": {
+    "title": "Next trains",
+    "station": "Station",
+    "towards": { "Albolote": "Towards Albolote", "Armilla": "Towards Armilla" },
+    "arrivingAtTerminus": "Arriving at this stop",
+    "now": "Arriving",
+    "minutes": "{n} min",
+    "empty": "No trains expected",
+    "loading": "Loading times…",
+    "live": "Live",
+    "stale": "Not up to date",
+    "unavailable": "We can't show train times right now. We'll keep trying.",
+    "unavailableShort": "Offline",
+    "noScript": "Turn on JavaScript to see the next trains in real time.",
+    "seeStation": "See this station",
+    "statusNormal": "No service incidents",
+    "statusIncident": "Service notice (in Spanish): {text}"
+  },
+  "home": {
+    "title": "Granada Metro App: live train times and timetable",
+    "description": "Free, unofficial app for the Granada metro in Spain. Live train times at all 26 stations, timetable, fares and service alerts. For Android and iOS.",
+    "eyebrow": "Granada metro in real time",
+    "headline": "Never miss your",
+    "headlineAccent": "train.",
+    "badge": "Unofficial app · 100% free",
+    "intro": "See how long until your train before you leave. Live times for all 26 stations, plus the timetable, fares and service alerts in your pocket.",
+    "stats": [
+      { "value": "10,000+", "label": "Total downloads" },
+      { "value": "26", "label": "Stations covered" },
+      { "value": "4.8 ★", "label": "Average rating" }
+    ],
+    "featuresEyebrow": "Features",
+    "featuresTitle": "Everything you need",
+    "features": [
+      { "name": "Next departures", "text": "Check when the next train is due at any station. Times update by themselves, with no need to refresh." },
+      { "name": "Line map", "text": "Every station from Albolote to Armilla on the map, with the one nearest to you always at hand." },
+      { "name": "Service alerts", "text": "Hear about closures, delays and service changes with notifications on your phone." },
+      { "name": "Card balance", "text": "On phones with NFC, hold your Consorcio card to the back and see how much credit is left." }
+    ],
+    "exploreEyebrow": "Nothing to install",
+    "exploreTitle": "Check it on the web",
+    "explore": {
+      "stations": "Next trains at each of the 26 stops.",
+      "timetable": "First and last trains, and how often they run each day.",
+      "fares": "Ticket prices, travel cards and where to buy them."
+    },
+    "ctaTitle": "The metro in your",
+    "ctaAccent": "pocket",
+    "ctaText": "No ads and no cost. Made with care by and for people who ride the Granada metro.",
+    "team": "Made by"
+  },
+  "stations": {
+    "title": "Granada metro stations: all 26 stops on the line",
+    "description": "All 26 Granada metro stops, from Albolote to Armilla. Pick your station and see the next trains in real time.",
+    "heading": "Granada metro stations",
+    "intro": "Line 1 has 26 stops across Albolote, Maracena, Granada and Armilla. Pick yours to see the next trains live.",
+    "underground": "Underground"
+  },
+  "station": {
+    "title": "{name} metro station, Granada: live train times",
+    "description": "Next trains at {name}, stop {position} of {total} on the Granada metro, in {municipality}. Live times, opening hours and where to buy a travel card.",
+    "heading": "{name} metro station",
+    "intro": "{name} is stop {position} of {total} on line 1 of the Granada metro, in the municipality of {municipality}.",
+    "introMiddle": "It is between {previous} and {next}.",
+    "introFirst": "It is the northern end of the line; the next stop is {next}.",
+    "introLast": "It is the southern end of the line; the previous stop is {previous}.",
+    "undergroundNote": "This is an underground station: validate your card on the way in and on the way out.",
+    "surfaceNote": "This is a street-level stop: validate your card on board the train.",
+    "nearby": "What's nearby",
+    "services": "Facilities",
+    "serviceNames": { "office": "Customer service office", "bikes": "Secure bicycle parking", "parkRide": "Park and ride car park" },
+    "sellPoints": "Where to buy the Consorcio card",
+    "sellPointsIntro": "The shops closest to this stop, with straight-line distances.",
+    "metres": "about {n} m away",
+    "hours": "Opening hours at {name}",
+    "hoursText": "Trains leave both ends of the line (Albolote and Armilla) from 06:30 to 23:00, and until 02:00 on Fridays, Saturdays and the eve of public holidays. They reach the stops in between a few minutes later.",
+    "hoursLink": "See the timetable and frequencies",
+    "map": "Open in maps",
+    "previous": "Previous stop",
+    "next": "Next stop",
+    "ctaTitle": "Take {name} with you",
+    "ctaText": "Save the station as a favourite and get service alerts with the free app."
+  },
+  "timetable": {
+    "title": "Granada metro timetable: first and last trains, frequencies",
+    "description": "Granada metro opening hours: 06:30 to 23:00, and until 02:00 on Fridays, Saturdays and holiday eves. See how often trains run by day and time.",
+    "heading": "Granada metro timetable",
+    "intro": "The Granada metro runs every day from 06:30. The last train leaves at 23:00, or at 02:00 on Fridays, Saturdays and the eve of public holidays.",
+    "terminals": "These are departure times from both ends of the line, Albolote and Armilla. Trains reach the other stops a few minutes later.",
+    "day": "Day", "first": "First departure", "last": "Last departure", "slot": "Time", "every": "Frequency",
+    "hoursTitle": "First and last trains",
+    "frequencyTitle": "How often trains run",
+    "days": { "monThu": "Monday to Thursday", "friEve": "Fridays and holiday eves", "sat": "Saturdays", "sunHol": "Sundays and public holidays" },
+    "specialTitle": "Special days",
+    "special": ["Football matches: some extra trains.", "Virgen de las Angustias festival: extra trains until 23:00."],
+    "live": "Want to know how long until the next one? Pick your station."
+  },
+  "fares": {
+    "title": "Granada metro fares: tickets, travel cards and passes",
+    "description": "Granada metro prices: single ticket €1.35, €0.49 per trip with a wallet balance or Consorcio card, and a 30-day pass. Which card to get and where to buy it.",
+    "heading": "Granada metro fares",
+    "intro": "A single ticket costs €1.35. With a wallet balance or the Consorcio card, each trip costs €0.49. Tickets are loaded onto a card, which you pay for separately.",
+    "faresTitle": "Trips and passes",
+    "cardsTitle": "Cards",
+    "name": "Ticket", "price": "Price", "details": "Conditions",
+    "discount": "Temporary discounted price (Royal Decree-law 1/2025).",
+    "items": {
+      "single": { "name": "Single (Univiaje)", "text": "Up to 9 trips or people travelling together. Loaded onto the flexible card." },
+      "return": { "name": "Return (Ida y vuelta)", "text": "Up to 8 trips or 4 people travelling together. Loaded onto the flexible card." },
+      "wallet": { "name": "Wallet (Monedero)", "text": "Price per trip, for up to 15 people together. Minimum top-up €5. On the flexible or rigid card." },
+      "consorcio": { "name": "Consorcio card", "text": "Price per trip. Top up at tobacconists, kiosks and metro machines." },
+      "tourist": { "name": "1-day tourist card", "text": "Unlimited trips on the day of purchase, for one person. Also sold for 2, 3 and 5 days." },
+      "pass30": { "name": "30-day pass (Bono 30 días)", "text": "Unlimited trips for 30 days from first use. Personal, on the rigid card, and you must apply for it first." }
+    },
+    "cards": {
+      "flexible": { "name": "Flexible card", "text": "Contactless and reusable. Expires after a year. Sold at metro machines." },
+      "rigid": { "name": "Rigid card", "text": "Takes a wallet balance or the 30-day pass." },
+      "consorcio": { "name": "Consorcio card", "text": "Sold at kiosks and tobacconists. Your station's page lists the closest ones." }
+    },
+    "seePoint": "Ask at the point of sale",
+    "time": "Each trip can last up to 90 minutes from when you validate on entry."
+  },
+  "checked": "Checked on {date} on the",
+  "officialSite": "official Metropolitano de Granada website",
+  "checkedEnd": "Details may change without notice.",
+  "notFound": { "title": "Page not found", "text": "This stop doesn't exist. Go back home or pick a station." }
+}

@@ -1,0 +1,92 @@
+---
+import AppBanner from "../components/AppBanner.astro";
+import JsonLd from "../components/JsonLd.astro";
+import LiveBoard from "../components/LiveBoard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { fill, useText, type Lang } from "../lib/i18n";
+import { absoluteUrl, routeFor } from "../lib/routes";
+import { mapUrl, nearestSellPoints, neighbours, stations, type Station } from "../lib/stations";
+
+interface Props { lang: Lang; station: Station }
+const { lang, station } = Astro.props;
+const t = useText(lang);
+const SELL_POINT_LIMIT = 4;
+const SELL_POINT_RADIUS_METRES = 1200;
+
+const { previous, next } = neighbours(station);
+const values = {
+  name: station.name,
+  municipality: station.municipality,
+  position: stations.indexOf(station) + 1,
+  total: stations.length,
+  previous: previous?.name ?? "",
+  next: next?.name ?? "",
+};
+const place = !previous ? t.station.introFirst : !next ? t.station.introLast : t.station.introMiddle;
+const shops = nearestSellPoints(station, SELL_POINT_LIMIT, SELL_POINT_RADIUS_METRES);
+const interest = station.pointsOfInterest[lang];
+const serviceNames: Record<string, string> = t.station.serviceNames;
+const url = absoluteUrl(routeFor("station", lang, station.slug));
+const crumbs = [
+  { name: t.nav.home, path: routeFor("home", lang) },
+  { name: t.nav.stations, path: routeFor("stations", lang) },
+  { name: station.name, path: routeFor("station", lang, station.slug) },
+];
+---
+<BaseLayout lang={lang} page="station" slug={station.slug} title={fill(t.station.title, values)} description={fill(t.station.description, values)}>
+  <Fragment slot="head">
+    <JsonLd data={{
+      "@type": "TrainStation", name: fill(t.station.heading, values), url,
+      geo: { "@type": "GeoCoordinates", latitude: station.lat, longitude: station.lon },
+      address: { "@type": "PostalAddress", addressLocality: station.municipality, addressRegion: "Granada", addressCountry: "ES" },
+    }} />
+    <JsonLd data={{
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: absoluteUrl(crumb.path) })),
+    }} />
+  </Fragment>
+
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.slice(0, -1).map((crumb) => <><a href={crumb.path}>{crumb.name}</a><span aria-hidden="true">/</span></>)}
+      <span aria-current="page">{station.name}</span>
+    </nav>
+    <h1 class="page-title">{fill(t.station.heading, values)}</h1>
+
+    <div class="station-layout">
+      <LiveBoard lang={lang} station={station} />
+      <div class="prose">
+        <p>{fill(t.station.intro, values)} {fill(place, values)}</p>
+        <p>{station.underground ? t.station.undergroundNote : t.station.surfaceNote}</p>
+        <p><a href={mapUrl(station)}>{t.station.map}</a></p>
+        {interest.length > 0 && <><h2>{t.station.nearby}</h2><ul>{interest.map((item) => <li>{item}</li>)}</ul></>}
+        {station.services.length > 0 && <><h2>{t.station.services}</h2><ul>{station.services.map((id) => <li>{serviceNames[id]}</li>)}</ul></>}
+        <h2>{fill(t.station.hours, values)}</h2>
+        <p>{t.station.hoursText}</p>
+        <p><a href={routeFor("timetable", lang)}>{t.station.hoursLink}</a></p>
+      </div>
+    </div>
+
+    {shops.length > 0 && (
+      <section class="prose">
+        <h2>{t.station.sellPoints}</h2>
+        <p>{t.station.sellPointsIntro}</p>
+        <ul class="shops">
+          {shops.map((shop) => (
+            <li>
+              <a href={mapUrl(shop)}>{shop.name}</a>
+              <span>{shop.address}, {shop.town}</span>
+              <span class="shop-distance">{fill(t.station.metres, { n: Math.max(10, Math.round(shop.distance / 10) * 10) })}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="neighbours" aria-label={t.nav.stations}>
+      {previous && <a href={routeFor("station", lang, previous.slug)}><span>← {t.station.previous}</span><strong>{previous.name}</strong></a>}
+      {next && <a class="next" href={routeFor("station", lang, next.slug)}><span>{t.station.next} →</span><strong>{next.name}</strong></a>}
+    </nav>
+    <AppBanner lang={lang} title={fill(t.station.ctaTitle, values)} text={t.station.ctaText} />
+  </div>
+</BaseLayout>
