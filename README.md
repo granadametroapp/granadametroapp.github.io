@@ -25,6 +25,12 @@ En local, el tablero en directo funciona por WebSocket. El respaldo REST y el es
 
 La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
 
+## Versión de la app
+
+La app lee `public/app-version.json` al abrirse. Si su versión es anterior a la de `latest`, avisa al usuario y le lleva a la tienda.
+
+Cambia `latest` de cada plataforma solo cuando la versión nueva esté disponible para **todos** los usuarios de esa tienda, y usa el mismo número que `version` en el `app.json` de la app. Se aplica al publicar la web (la caché tarda unos 10 minutos).
+
 ## Publicación
 
 Al hacer push a `prod`, GitHub Actions compila, prueba y publica la web. En *Settings → Pages*, el origen debe ser **GitHub Actions**.
