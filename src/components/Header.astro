@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import { useText, type Lang } from "../lib/i18n";
 import { routeFor } from "../lib/routes";
 
@@ -13,7 +14,7 @@ const current = Astro.url.pathname;
 <header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href={routeFor("home", lang)}>
-      <span class="brand-mark" aria-hidden="true"></span>
+      <BrandMark />
       <span class="brand-text">
         <span class="brand-name">Granada Metro App</span>
         <span class="brand-note">{t.unofficial}</span>
