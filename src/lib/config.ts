@@ -8,3 +8,8 @@ export const APP_STORE_ID = "6757682003";
 export const APP_STORE_URL = `https://apps.apple.com/es/app/granadametro/id${APP_STORE_ID}`;
 export const GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.josedelosrios.MetroGranadaApp";
+
+export const TEAM = ["José de los Ríos", "Marcos Baena Solar", "Adolfo Martínez Olmedo", "Pablo Delgado Galera"] as const;
+
+/** Dark-mode iOS screenshot shown in the home hero. Drop the file in public/images/app/. */
+export const HERO_SCREENSHOT = { src: "/images/app/screenshot-ios-dark.webp", width: 1179, height: 2556 } as const;

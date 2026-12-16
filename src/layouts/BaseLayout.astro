@@ -1,10 +1,6 @@
 ---
-import "@fontsource/bebas-neue/latin-400.css";
-import "@fontsource-variable/sora/wght.css";
-import "@fontsource/space-mono/latin-400.css";
-import "@fontsource/space-mono/latin-700.css";
-import displayFont from "@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url";
-import bodyFont from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
+import "@fontsource-variable/geist/wght.css";
+import bodyFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -34,7 +30,17 @@ const image = absoluteUrl("/images/share.png");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {[displayFont, bodyFont].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <script is:inline>
+      // Set the theme before first paint so there is no flash of the wrong one.
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -50,7 +56,8 @@ const image = absoluteUrl("/images/share.png");
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
-    <meta name="theme-color" content="#05050C" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <slot name="head" />
