@@ -95,6 +95,7 @@ test("a stale notice is shown to the visitor", async ({ page }) => {
 test("no page scrolls sideways", async ({ page }) => {
   await mockStatus(page);
   await mockSocket(page);
+  await page.setViewportSize({ width: 375, height: 800 });
   for (const path of ["/", "/en/", "/estaciones/", "/estaciones/estacion-de-ferrocarril/", "/horarios/", "/tarifas/", "/form.html", "/privacidad.html"]) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -108,6 +109,51 @@ test("the language link goes to the same page", async ({ page }) => {
   await page.goto("/estaciones/recogidas/");
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL("/en/stations/recogidas/");
+});
+
+test("the theme toggle switches and is remembered", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await mockStatus(page);
+  await mockSocket(page);
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Tema oscuro" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Tema claro" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+});
+
+test("the theme is set before the page renders and follows the system", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      (window as unknown as { themeAtLoad: string | undefined }).themeAtLoad = document.documentElement.dataset.theme;
+    });
+  });
+  await mockStatus(page);
+  await mockSocket(page);
+  await page.goto("/");
+  expect(await page.evaluate(() => (window as unknown as { themeAtLoad: string | undefined }).themeAtLoad)).toBe("dark");
+});
+
+test("the mobile menu opens, and closes with Escape", async ({ page }) => {
+  await mockStatus(page);
+  await mockSocket(page);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Abrir menú" });
+  const stations = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Estaciones" });
+  await expect(stations).toBeHidden();
+  await toggle.click();
+  await expect(page.locator("[data-menu-toggle]")).toHaveAttribute("aria-expanded", "true");
+  await expect(stations).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-menu-toggle]")).toHaveAttribute("aria-expanded", "false");
+  await expect(stations).toBeHidden();
+  await expect(page.locator("[data-menu-toggle]")).toBeFocused();
 });
 
 test.describe("without JavaScript", () => {

@@ -3,18 +3,38 @@
   "otherLang": "Español",
   "unofficial": "Unofficial app",
   "skip": "Skip to content",
-  "nav": { "stations": "Stations", "timetable": "Timetable", "fares": "Fares", "download": "Download", "home": "Home", "menu": "Main navigation" },
+  "nav": {
+    "stations": "Stations",
+    "timetable": "Timetable",
+    "fares": "Fares",
+    "download": "Download",
+    "home": "Home",
+    "menu": "Main navigation",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "theme": {
+    "toggle": "Change theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
   "footer": {
     "disclaimerTitle": "Legal notice:",
     "disclaimer": "This website and app are independent, third-party projects. They are not affiliated, associated or officially connected with Metropolitano de Granada or the Granada transport consortium.",
     "privacy": "Privacy policy (in Spanish)",
     "contact": "Contact and support (in Spanish)"
   },
-  "store": { "google": "Get it on Google Play", "apple": "Download on the App Store" },
+  "store": {
+    "google": "Get it on Google Play",
+    "apple": "Download on the App Store"
+  },
   "board": {
     "title": "Next trains",
     "station": "Station",
-    "towards": { "Albolote": "Towards Albolote", "Armilla": "Towards Armilla" },
+    "towards": {
+      "Albolote": "Towards Albolote",
+      "Armilla": "Towards Armilla"
+    },
     "arrivingAtTerminus": "Arriving at this stop",
     "now": "Arriving",
     "minutes": "{n} min",
@@ -32,35 +52,39 @@
   "home": {
     "title": "Granada Metro App: live train times and timetable",
     "description": "Free, unofficial app for the Granada metro in Spain. Live train times at all 26 stations, timetable, fares and service alerts. For Android and iOS.",
-    "eyebrow": "Granada metro in real time",
-    "headline": "Never miss your",
-    "headlineAccent": "train.",
-    "badge": "Unofficial app · 100% free",
+    "headline": "Never miss your train.",
     "intro": "See how long until your train before you leave. Live times for all 26 stations, plus the timetable, fares and service alerts in your pocket.",
-    "stats": [
-      { "value": "10,000+", "label": "Total downloads" },
-      { "value": "26", "label": "Stations covered" },
-      { "value": "4.8 ★", "label": "Average rating" }
-    ],
-    "featuresEyebrow": "Features",
-    "featuresTitle": "Everything you need",
+    "featuresTitle": "Everything you need, on one line",
     "features": [
-      { "name": "Next departures", "text": "Check when the next train is due at any station. Times update by themselves, with no need to refresh." },
-      { "name": "Line map", "text": "Every station from Albolote to Armilla on the map, with the one nearest to you always at hand." },
-      { "name": "Service alerts", "text": "Hear about closures, delays and service changes with notifications on your phone." },
-      { "name": "Card balance", "text": "On phones with NFC, hold your Consorcio card to the back and see how much credit is left." }
+      {
+        "name": "Next departures",
+        "text": "Check when the next train is due at any station. Times update by themselves, with no need to refresh."
+      },
+      {
+        "name": "Line map",
+        "text": "Every station from Albolote to Armilla on the map, with the one nearest to you always at hand."
+      },
+      {
+        "name": "Service alerts",
+        "text": "Hear about closures, delays and service changes with notifications on your phone."
+      },
+      {
+        "name": "Card balance",
+        "text": "On phones with NFC, hold your Consorcio card to the back and see how much credit is left."
+      }
     ],
-    "exploreEyebrow": "Nothing to install",
-    "exploreTitle": "Check it on the web",
+    "exploreTitle": "Check it on the web, nothing to install",
     "explore": {
       "stations": "Next trains at each of the 26 stops.",
       "timetable": "First and last trains, and how often they run each day.",
       "fares": "Ticket prices, travel cards and where to buy them."
     },
-    "ctaTitle": "The metro in your",
-    "ctaAccent": "pocket",
+    "ctaTitle": "The metro in your pocket",
     "ctaText": "No ads and no cost. Made with care by and for people who ride the Granada metro.",
-    "team": "Made by"
+    "team": "Made by",
+    "liveTitle": "Next trains, right now",
+    "liveText": "The same times you see in the app, live on the web. Pick a station to see when the next train is due in each direction.",
+    "screenshotAlt": "Granada Metro App main screen on an iPhone, showing the line map and next trains"
   },
   "stations": {
     "title": "Granada metro stations: all 26 stops on the line",
@@ -81,7 +105,11 @@
     "surfaceNote": "This is a street-level stop: validate your card on board the train.",
     "nearby": "What's nearby",
     "services": "Facilities",
-    "serviceNames": { "office": "Customer service office", "bikes": "Secure bicycle parking", "parkRide": "Park and ride car park" },
+    "serviceNames": {
+      "office": "Customer service office",
+      "bikes": "Secure bicycle parking",
+      "parkRide": "Park and ride car park"
+    },
     "sellPoints": "Where to buy the Consorcio card",
     "sellPointsIntro": "The shops closest to this stop, with straight-line distances.",
     "metres": "about {n} m away",
@@ -100,12 +128,24 @@
     "heading": "Granada metro timetable",
     "intro": "The Granada metro runs every day from 06:30. The last train leaves at 23:00, or at 02:00 on Fridays, Saturdays and the eve of public holidays.",
     "terminals": "These are departure times from both ends of the line, Albolote and Armilla. Trains reach the other stops a few minutes later.",
-    "day": "Day", "first": "First departure", "last": "Last departure", "slot": "Time", "every": "Frequency",
+    "day": "Day",
+    "first": "First departure",
+    "last": "Last departure",
+    "slot": "Time",
+    "every": "Frequency",
     "hoursTitle": "First and last trains",
     "frequencyTitle": "How often trains run",
-    "days": { "monThu": "Monday to Thursday", "friEve": "Fridays and holiday eves", "sat": "Saturdays", "sunHol": "Sundays and public holidays" },
+    "days": {
+      "monThu": "Monday to Thursday",
+      "friEve": "Fridays and holiday eves",
+      "sat": "Saturdays",
+      "sunHol": "Sundays and public holidays"
+    },
     "specialTitle": "Special days",
-    "special": ["Football matches: some extra trains.", "Virgen de las Angustias festival: extra trains until 23:00."],
+    "special": [
+      "Football matches: some extra trains.",
+      "Virgen de las Angustias festival: extra trains until 23:00."
+    ],
     "live": "Want to know how long until the next one? Pick your station."
   },
   "fares": {
@@ -115,20 +155,49 @@
     "intro": "A single ticket costs €1.35. With a wallet balance or the Consorcio card, each trip costs €0.49. Tickets are loaded onto a card, which you pay for separately.",
     "faresTitle": "Trips and passes",
     "cardsTitle": "Cards",
-    "name": "Ticket", "price": "Price", "details": "Conditions",
+    "name": "Ticket",
+    "price": "Price",
+    "details": "Conditions",
     "discount": "Temporary discounted price (Royal Decree-law 1/2025).",
     "items": {
-      "single": { "name": "Single (Univiaje)", "text": "Up to 9 trips or people travelling together. Loaded onto the flexible card." },
-      "return": { "name": "Return (Ida y vuelta)", "text": "Up to 8 trips or 4 people travelling together. Loaded onto the flexible card." },
-      "wallet": { "name": "Wallet (Monedero)", "text": "Price per trip, for up to 15 people together. Minimum top-up €5. On the flexible or rigid card." },
-      "consorcio": { "name": "Consorcio card", "text": "Price per trip. Top up at tobacconists, kiosks and metro machines." },
-      "tourist": { "name": "1-day tourist card", "text": "Unlimited trips on the day of purchase, for one person. Also sold for 2, 3 and 5 days." },
-      "pass30": { "name": "30-day pass (Bono 30 días)", "text": "Unlimited trips for 30 days from first use. Personal, on the rigid card, and you must apply for it first." }
+      "single": {
+        "name": "Single (Univiaje)",
+        "text": "Up to 9 trips or people travelling together. Loaded onto the flexible card."
+      },
+      "return": {
+        "name": "Return (Ida y vuelta)",
+        "text": "Up to 8 trips or 4 people travelling together. Loaded onto the flexible card."
+      },
+      "wallet": {
+        "name": "Wallet (Monedero)",
+        "text": "Price per trip, for up to 15 people together. Minimum top-up €5. On the flexible or rigid card."
+      },
+      "consorcio": {
+        "name": "Consorcio card",
+        "text": "Price per trip. Top up at tobacconists, kiosks and metro machines."
+      },
+      "tourist": {
+        "name": "1-day tourist card",
+        "text": "Unlimited trips on the day of purchase, for one person. Also sold for 2, 3 and 5 days."
+      },
+      "pass30": {
+        "name": "30-day pass (Bono 30 días)",
+        "text": "Unlimited trips for 30 days from first use. Personal, on the rigid card, and you must apply for it first."
+      }
     },
     "cards": {
-      "flexible": { "name": "Flexible card", "text": "Contactless and reusable. Expires after a year. Sold at metro machines." },
-      "rigid": { "name": "Rigid card", "text": "Takes a wallet balance or the 30-day pass." },
-      "consorcio": { "name": "Consorcio card", "text": "Sold at kiosks and tobacconists. Your station's page lists the closest ones." }
+      "flexible": {
+        "name": "Flexible card",
+        "text": "Contactless and reusable. Expires after a year. Sold at metro machines."
+      },
+      "rigid": {
+        "name": "Rigid card",
+        "text": "Takes a wallet balance or the 30-day pass."
+      },
+      "consorcio": {
+        "name": "Consorcio card",
+        "text": "Sold at kiosks and tobacconists. Your station's page lists the closest ones."
+      }
     },
     "seePoint": "Ask at the point of sale",
     "time": "Each trip can last up to 90 minutes from when you validate on entry."
@@ -136,5 +205,8 @@
   "checked": "Checked on {date} on the",
   "officialSite": "official Metropolitano de Granada website",
   "checkedEnd": "Details may change without notice.",
-  "notFound": { "title": "Page not found", "text": "This stop doesn't exist. Go back home or pick a station." }
+  "notFound": {
+    "title": "Page not found",
+    "text": "This stop doesn't exist. Go back home or pick a station."
+  }
 }

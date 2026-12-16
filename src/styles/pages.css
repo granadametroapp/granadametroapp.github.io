@@ -1,0 +1,136 @@
+/* Inner pages */
+.page { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(4rem, 8vw, 6rem); }
+.page-title { margin-bottom: 1rem; font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.02; }
+.page > .lead, .page-title + .lead { margin-bottom: 1.5rem; }
+
+.prose h2 { margin: 3rem 0 0.9rem; font-size: clamp(1.5rem, 2.6vw, 1.875rem); letter-spacing: -0.03em; }
+.prose h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.prose p, .prose li { max-width: 70ch; }
+.prose p + p { margin-top: 0.9rem; }
+.prose > ul:not([class]), .prose section > ul:not([class]), .prose div > ul:not([class]) { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0 1rem; }
+.prose li::marker { color: var(--red); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.875rem; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs [aria-current] { color: var(--ink); }
+
+.checked { margin: 1.5rem 0; color: var(--muted); font-size: 0.875rem; }
+
+/* Stations: the line diagram. */
+.station-line { margin: 2.5rem 0 0; columns: 2 20rem; column-gap: 4rem; }
+.station-line li { break-inside: avoid; position: relative; border-left: 3px solid var(--red); margin-left: 7px; }
+.station-line li:first-child { border-image: linear-gradient(transparent 1.25rem, var(--red) 1.25rem) 1; }
+.station-line li:last-child { border-image: linear-gradient(var(--red) 1.25rem, transparent 1.25rem) 1; }
+.station-line a {
+  position: relative; display: block;
+  padding: 0.6rem 0.75rem 0.6rem 1.75rem; border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  color: var(--ink);
+  transition: background-color var(--fast) ease, transform var(--medium) var(--ease);
+}
+.station-line a::before {
+  content: ""; position: absolute; left: -10px; top: 1rem; width: 17px; height: 17px;
+  border: 3px solid var(--red); border-radius: 50%; background: var(--bg);
+  transition: background-color var(--fast) ease, transform var(--medium) var(--ease);
+}
+.station-line a:hover { background: var(--surface); transform: translateX(4px); }
+.station-line a:hover::before { background: var(--red); transform: translateX(-4px) scale(1.1); }
+.station-name { display: block; font-weight: 600; letter-spacing: -0.01em; }
+.station-meta { color: var(--muted); font-size: 0.875rem; }
+
+/* Station page */
+.station-layout { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); margin-top: 2rem; align-items: start; }
+.station-layout .prose > :first-child { margin-top: 0; }
+.shops { margin-top: 1rem; border-top: 1px solid var(--line); }
+.shops li { display: grid; gap: 0.1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.shops span { color: var(--muted); font-size: 0.9375rem; }
+.neighbours { display: flex; justify-content: space-between; gap: 1rem; margin: 3rem 0; }
+.neighbours a {
+  display: grid; gap: 0.15rem; min-width: 10rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--line); border-radius: var(--radius-panel);
+  color: var(--ink);
+  transition: border-color var(--fast) ease, transform var(--medium) var(--ease);
+}
+.neighbours a:hover { border-color: var(--red); transform: translateY(-2px); }
+.neighbours span { color: var(--muted); font-size: 0.8125rem; }
+.neighbours .next { margin-left: auto; text-align: right; }
+
+/* App banner */
+.app-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  margin-top: 3.5rem; padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.app-banner h2 { margin: 0 0 0.35rem; font-size: 1.375rem; letter-spacing: -0.025em; }
+.app-banner p { max-width: 45ch; color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: var(--muted); font-size: 0.8125rem; font-weight: 500; border-bottom-color: var(--line-strong); }
+tbody th { font-weight: 600; }
+td { color: var(--muted); }
+tbody tr { transition: background-color var(--fast) ease; }
+.price { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.frequency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem 3rem; }
+
+/* Travel cards (fares page) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.prose .cards { list-style: none; padding: 0; }
+.card { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface-raised); color: var(--muted); }
+.card h3 { margin: 0 0 0.35rem; color: var(--ink); font-size: 1.0625rem; }
+.card .price { white-space: normal; margin: 0 0 0.5rem; color: var(--red-text); }
+
+/* Station chips (timetable) */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.prose .chips { list-style: none; padding: 0; }
+.prose .chips a {
+  display: block; padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--ink); font-size: 0.875rem; text-decoration: none;
+  transition: border-color var(--fast) ease, color var(--fast) ease, background-color var(--fast) ease;
+}
+.prose .chips a:hover { border-color: var(--red); color: var(--red-text); background: var(--red-soft); }
+
+/* Contact form */
+.contact { display: grid; max-width: 36rem; margin-top: 2rem; }
+.contact label { margin-top: 1.1rem; font-size: 0.9375rem; font-weight: 600; }
+.contact input, .contact textarea {
+  margin-top: 0.4rem; padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-control);
+  background: var(--bg); color: var(--ink); font: inherit;
+  transition: border-color var(--fast) ease, box-shadow var(--fast) ease;
+}
+.contact input:hover, .contact textarea:hover { border-color: var(--muted); }
+.contact input:focus-visible, .contact textarea:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+.contact textarea { resize: vertical; min-height: 9rem; }
+.contact .button { justify-self: start; margin-top: 0.5rem; }
+
+/* Footer */
+.site-footer { margin-top: auto; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.875rem; }
+.footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem 4rem; padding-block: 3rem 2rem; }
+.footer-brand .brand { margin-bottom: 1rem; }
+.disclaimer { max-width: 62ch; }
+.disclaimer strong { color: var(--ink); }
+.footer-links { display: flex; gap: 3.5rem; }
+.footer-links ul { display: grid; gap: 0.6rem; align-content: start; }
+.footer-links a { color: var(--ink); transition: color var(--fast) ease; }
+.footer-links a:hover { color: var(--red-text); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; font-size: 0.8125rem; }
+
+@media (max-width: 58rem) {
+  .station-layout, .footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .fares thead { display: none; }
+  .fares tr { display: grid; grid-template-columns: 1fr auto; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .fares th, .fares td { padding: 0; border: 0; }
+  .fares td:last-child { grid-column: 1 / -1; }
+  .neighbours a { min-width: 0; }
+}
+@media print {
+  .site-header, .footer-links, .app-banner, .scroll-sentinel { display: none; }
+  body { background: #fff; color: #000; }
+}

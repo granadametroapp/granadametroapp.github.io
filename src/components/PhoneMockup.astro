@@ -1,0 +1,23 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { HERO_SCREENSHOT } from "../lib/config";
+
+interface Props { alt: string }
+const { alt } = Astro.props;
+// Until the screenshot is added, show an empty dark screen so the build and the link check still pass.
+const hasScreenshot = existsSync(join(process.cwd(), "public", HERO_SCREENSHOT.src));
+---
+<figure class="phone">
+  <div class="phone-frame">
+    <span class="phone-island" aria-hidden="true"></span>
+    {hasScreenshot ? (
+      <img class="phone-screen" src={HERO_SCREENSHOT.src} alt={alt}
+        width={HERO_SCREENSHOT.width} height={HERO_SCREENSHOT.height} fetchpriority="high" decoding="async" />
+    ) : (
+      <div class="phone-screen phone-placeholder" role="img" aria-label={alt}>
+        <span class="placeholder-line" aria-hidden="true"></span>
+      </div>
+    )}
+  </div>
+</figure>
