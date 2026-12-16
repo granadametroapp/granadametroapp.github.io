@@ -1,6 +1,8 @@
 ---
 import AppBanner from "../components/AppBanner.astro";
 import Checked from "../components/Checked.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { breadcrumbList, webPage } from "../lib/structuredData";
 import fares from "../data/fares.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { formatPrice, useText, type Lang } from "../lib/i18n";
@@ -11,8 +13,14 @@ const { lang } = Astro.props;
 const t = useText(lang);
 const items: Record<string, { name: string; text: string }> = t.fares.items;
 const cards: Record<string, { name: string; text: string }> = t.fares.cards;
+const path = routeFor("fares", lang);
+const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.nav.fares, path }];
 ---
 <BaseLayout lang={lang} page="fares" title={t.fares.title} description={t.fares.description}>
+  <Fragment slot="head">
+    <JsonLd data={breadcrumbList(crumbs)} />
+    <JsonLd data={webPage({ name: t.fares.heading, description: t.fares.description, path, lang, checkedOn: fares.checkedOn })} />
+  </Fragment>
   <div class="page prose">
     <h1 class="page-title">{t.fares.heading}</h1>
     <p class="lead">{t.fares.intro}</p>

@@ -27,6 +27,14 @@ La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
 
 `/descargar/` y `/en/download/` llevan cada móvil a su tienda (como onelink.to); en ordenador muestran los dos botones. Úsalas en carteles, QR y redes.
 
+## SEO y asistentes de IA
+
+- `/llms.txt` se genera en `src/pages/llms.txt.ts` con los datos de horarios, tarifas y estaciones: no se edita a mano.
+- `public/robots.txt` permite todos los rastreadores, también los de IA. La lista con nombres es intencionada.
+- El sitemap lleva `lastmod` solo en horarios y tarifas, con la fecha `checkedOn` de sus datos.
+- Al publicar en `prod`, el workflow avisa a IndexNow (Bing y otros) con `scripts/indexnow.mjs`. La clave es pública: `public/<clave>.txt` y `scripts/indexnow-key.mjs` deben coincidir.
+- Las visitas se cuentan con GoatCounter, sin cookies, si `GOATCOUNTER_URL` en `src/lib/config.ts` tiene valor. Si cambias qué se mide, actualiza `privacidad.html`.
+
 ## Versión de la app
 
 La app lee `public/app-version.json` al abrirse. Si su versión es anterior a la de `latest`, avisa al usuario y le lleva a la tienda.

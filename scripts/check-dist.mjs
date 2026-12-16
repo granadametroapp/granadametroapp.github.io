@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
+import { INDEXNOW_KEY } from "./indexnow-key.mjs";
 
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
 const SITE = "https://granadametro.com";
@@ -66,7 +67,44 @@ for (const [path, doc] of pages) {
   }
 }
 
-const sitemap = new Set([...readFileSync(join(DIST, "sitemap-0.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+// Structured data that specific pages must carry.
+const jsonLdTypes = (doc) =>
+  [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap((script) => {
+    try {
+      return [JSON.parse(script.textContent)];
+    } catch {
+      return [];
+    }
+  });
+const REQUIRED_TYPES = { "/horarios/": ["BreadcrumbList", "WebPage"], "/en/timetable/": ["BreadcrumbList", "WebPage"], "/tarifas/": ["BreadcrumbList", "WebPage"], "/en/fares/": ["BreadcrumbList", "WebPage"] };
+for (const [path, types] of Object.entries(REQUIRED_TYPES)) {
+  const found = jsonLdTypes(pages.get(path)).map((data) => data["@type"]);
+  for (const type of types) if (!found.includes(type)) fail(path, `missing ${type} JSON-LD`);
+}
+for (const [path, doc] of pages) {
+  if (!/^\/(en\/stations|estaciones)\/[^/]+\/$/.test(path)) continue;
+  const station = jsonLdTypes(doc).find((data) => data["@type"] === "TrainStation");
+  if (!station?.openingHoursSpecification?.length) fail(path, "TrainStation without opening hours");
+}
+
+// /llms.txt summarises the site for AI assistants; its links must work.
+const llmsPath = join(DIST, "llms.txt");
+if (!existsSync(llmsPath)) fail("/llms.txt", "missing");
+else {
+  for (const [, href] of readFileSync(llmsPath, "utf8").matchAll(/\]\((https:\/\/granadametro\.com[^)]*)\)/g)) {
+    if (!isServed(new URL(href).pathname)) fail("/llms.txt", `broken link ${href}`);
+  }
+}
+
+const indexNowKeyFile = join(DIST, `${INDEXNOW_KEY}.txt`);
+if (!existsSync(indexNowKeyFile) || readFileSync(indexNowKeyFile, "utf8").trim() !== INDEXNOW_KEY) fail(`/${INDEXNOW_KEY}.txt`, "IndexNow key file missing or wrong");
+
+const sitemapXml = readFileSync(join(DIST, "sitemap-0.xml"), "utf8");
+for (const path of ["/horarios/", "/en/timetable/", "/tarifas/", "/en/fares/"]) {
+  if (!new RegExp(`<loc>${SITE}${path}</loc><lastmod>`).test(sitemapXml)) fail(path, "no lastmod in the sitemap");
+}
+
+const sitemap = new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
 for (const url of canonicals.difference(sitemap)) fail(url, "missing from the sitemap");
 for (const url of sitemap.difference(canonicals)) fail(url, "in the sitemap but not a canonical page");
 for (const path of ["/form.html", "/privacidad.html", "/marketing.html"]) if (!pages.has(path)) fail(path, "old URL no longer exists");
