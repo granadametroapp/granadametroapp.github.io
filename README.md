@@ -34,6 +34,7 @@ La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
 - `public/robots.txt` permite todos los rastreadores, también los de IA. La lista con nombres es intencionada.
 - El sitemap lleva `lastmod` solo en horarios y tarifas, con la fecha `checkedOn` de sus datos.
 - Al publicar en `prod`, el workflow avisa a IndexNow (Bing y otros) con `scripts/indexnow.mjs`. La clave es pública: `public/<clave>.txt` y `scripts/indexnow-key.mjs` deben coincidir.
+- `docs/seo/gsc-to-sheet.gs` y `appsscript.json`: el Apps Script que copia cada día los datos de Search Console a la hoja de seguimiento SEO. No forma parte de la web: vive pegado en la hoja (Extensiones > Apps Script). Si lo cambias aquí, pégalo también allí.
 - Las visitas se cuentan con GoatCounter, sin cookies, si `GOATCOUNTER_URL` en `src/lib/config.ts` tiene valor. Si cambias qué se mide, actualiza `privacidad.html`.
 
 ## Versión de la app
