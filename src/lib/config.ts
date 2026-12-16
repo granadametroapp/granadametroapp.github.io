@@ -12,4 +12,4 @@ export const GOOGLE_PLAY_URL =
 export const TEAM = ["José de los Ríos", "Marcos Baena Solar", "Adolfo Martínez Olmedo", "Pablo Delgado Galera"] as const;
 
 /** Dark-mode iOS screenshot shown in the home hero. Drop the file in public/images/app/. */
-export const HERO_SCREENSHOT = { src: "/images/app/screenshot-ios-dark.webp", width: 1179, height: 2556 } as const;
+export const HERO_SCREENSHOT = { src: "/images/app/screenshot-ios-dark.webp", width: 828, height: 1792 } as const;
