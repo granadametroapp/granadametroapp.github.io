@@ -205,6 +205,13 @@
   "checked": "Checked on {date} on the",
   "officialSite": "official Metropolitano de Granada website",
   "checkedEnd": "Details may change without notice.",
+  "download": {
+    "title": "Download Granada Metro App",
+    "description": "Download the free unofficial Granada Metro app for Android or iPhone.",
+    "heading": "Get the app",
+    "redirecting": "Taking you to your phone's app store…",
+    "choose": "If it doesn't open, pick your store:"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This stop doesn't exist. Go back home or pick a station."
