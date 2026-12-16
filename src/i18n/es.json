@@ -146,13 +146,50 @@
       "Partidos de fútbol: refuerzos parciales.",
       "Virgen de las Angustias: refuerzos hasta las 23:00."
     ],
-    "live": "¿Quieres saber cuánto falta ahora mismo? Elige tu estación."
+    "live": "¿Quieres saber cuánto falta ahora mismo? Elige tu estación.",
+    "todayDays": {
+      "monThu": "lunes a jueves",
+      "friEve": "viernes y vísperas de festivo",
+      "sat": "sábados",
+      "sunHol": "domingos y festivos"
+    },
+    "today": {
+      "running": "Hoy rige el horario de {day}: el último metro sale de Albolote y Armilla a las {last}.",
+      "lateNight": "Esta noche sigue el horario de {day}: el último metro sale de Albolote y Armilla a las {last}.",
+      "before": "Hoy rige el horario de {day}: el primer metro sale a las {first} y el último a las {last}.",
+      "after": "El servicio de hoy ha terminado. Mañana rige el horario de {day}: el primer metro sale a las {first}.",
+      "every": "Ahora pasa cada {every} minutos.",
+      "uncertain": "Es un día festivo o víspera que el horario oficial no detalla: confírmalo en la web oficial."
+    },
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿A qué hora cierra el metro de Granada?",
+        "a": "El último metro sale de Albolote y Armilla a las {lastEarly} de lunes a jueves, domingos y festivos, y a las {lastLate} los viernes, sábados y vísperas de festivo."
+      },
+      {
+        "q": "¿A qué hora sale el primer metro?",
+        "a": "Todos los días, el primer metro sale de Albolote y Armilla a las {first}. En las demás paradas pasa unos minutos después."
+      },
+      {
+        "q": "¿Cada cuánto pasa el metro de Granada?",
+        "a": "De lunes a viernes, cada {weekdayMin} a {weekdayMax} minutos. Los sábados, cada {satMin} minutos en las horas centrales, y los domingos y festivos, cada {sunMin}. Por la noche, de {nightFrom} a {nightTo}, cada {night} minutos."
+      },
+      {
+        "q": "¿Qué horario tiene el metro en festivo?",
+        "a": "Los festivos se aplica el horario de domingo: de {first} a {lastSun}. La víspera de un festivo, el último metro sale a las {lastLate}, como los viernes."
+      },
+      {
+        "q": "¿Funciona el metro de Granada el 1 de enero?",
+        "a": "Sí. El 1 de enero es festivo, así que se aplica el horario de domingos y festivos, de {first} a {lastSun}, salvo que la empresa anuncie otro horario."
+      }
+    ]
   },
   "fares": {
     "title": "Precio del Metro de Granada: billetes, tarjetas y bonos",
     "description": "Cuánto cuesta el Metro de Granada: billete sencillo 1,35 €, viaje con monedero o Tarjeta del Consorcio 0,49 € y bono de 30 días. Tarjetas y dónde comprarlas.",
     "heading": "Tarifas del Metro de Granada",
-    "intro": "El billete sencillo cuesta 1,35 €. Con saldo en el monedero o con la Tarjeta del Consorcio, cada viaje sale a 0,49 €. El billete se carga en una tarjeta, que se paga aparte.",
+    "intro": "Un viaje en el Metro de Granada cuesta 1,35 € con billete sencillo, o 0,49 € con saldo en el monedero o con la Tarjeta del Consorcio. El billete se carga en una tarjeta, que se paga aparte.",
     "faresTitle": "Precio por viaje y bonos",
     "cardsTitle": "Tarjetas",
     "name": "Título",
@@ -200,7 +237,30 @@
       }
     },
     "seePoint": "Consultar en el punto de venta",
-    "time": "Cada viaje dura como máximo 90 minutos desde la validación de entrada."
+    "time": "Cada viaje dura como máximo 90 minutos desde la validación de entrada.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿Cuánto cuesta el metro de Granada?",
+        "a": "Un viaje con billete sencillo (univiaje) cuesta {single}. Con saldo en el monedero o con la Tarjeta del Consorcio, cada viaje cuesta {wallet}, un precio con descuento temporal."
+      },
+      {
+        "q": "¿Cuál es la forma más barata de viajar en metro?",
+        "a": "Para viajes sueltos, el monedero o la Tarjeta del Consorcio, a {wallet} por viaje. Si viajas a diario, el bono de 30 días cuesta {pass30} y permite viajes ilimitados."
+      },
+      {
+        "q": "¿Dónde se compra la tarjeta del metro?",
+        "a": "La tarjeta flexible ({flexible}) se compra en las máquinas de las estaciones. La Tarjeta del Consorcio se vende en estancos y quioscos; la página de cada estación muestra los más cercanos."
+      },
+      {
+        "q": "¿Hay billete para turistas?",
+        "a": "Sí. La tarjeta turística de 1 día cuesta {tourist} y permite viajes ilimitados ese día a una persona. También hay de 2, 3 y 5 días."
+      },
+      {
+        "q": "¿Cuánto dura un viaje?",
+        "a": "Cada viaje dura como máximo 90 minutos desde que validas la tarjeta al entrar."
+      }
+    ]
   },
   "checked": "Datos comprobados el {date} en la",
   "officialSite": "web oficial del Metropolitano de Granada",

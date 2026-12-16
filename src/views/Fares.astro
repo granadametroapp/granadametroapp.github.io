@@ -1,11 +1,12 @@
 ---
 import AppBanner from "../components/AppBanner.astro";
 import Checked from "../components/Checked.astro";
+import Faq from "../components/Faq.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { breadcrumbList, webPage } from "../lib/structuredData";
 import fares from "../data/fares.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { formatPrice, useText, type Lang } from "../lib/i18n";
+import { fill, formatPrice, useText, type Lang } from "../lib/i18n";
 import { routeFor } from "../lib/routes";
 
 interface Props { lang: Lang }
@@ -14,6 +15,20 @@ const t = useText(lang);
 const items: Record<string, { name: string; text: string }> = t.fares.items;
 const cards: Record<string, { name: string; text: string }> = t.fares.cards;
 const path = routeFor("fares", lang);
+
+const priceOf = (list: readonly { id: string; price: number | null }[], id: string) => {
+  const price = list.find((entry) => entry.id === id)?.price;
+  if (price == null) throw new Error(`fares.json has no price for ${id}`);
+  return formatPrice(price, lang);
+};
+const faqValues = {
+  single: priceOf(fares.fares, "single"),
+  wallet: priceOf(fares.fares, "wallet"),
+  pass30: priceOf(fares.fares, "pass30"),
+  tourist: priceOf(fares.fares, "tourist"),
+  flexible: priceOf(fares.cards, "flexible"),
+};
+const faq = t.fares.faq.map((item) => ({ q: item.q, a: fill(item.a, faqValues) }));
 const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.nav.fares, path }];
 ---
 <BaseLayout lang={lang} page="fares" title={t.fares.title} description={t.fares.description}>
@@ -53,6 +68,7 @@ const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.na
     </ul>
     <p><a href={routeFor("stations", lang)}>{t.stations.heading}</a></p>
     <Checked lang={lang} date={fares.checkedOn} source={fares.source} />
+    <Faq title={t.fares.faqTitle} items={faq} />
     <AppBanner lang={lang} title={t.home.features[3].name} text={t.home.features[3].text} />
   </div>
 </BaseLayout>

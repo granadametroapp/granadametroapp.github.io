@@ -146,13 +146,50 @@
       "Football matches: some extra trains.",
       "Virgen de las Angustias festival: extra trains until 23:00."
     ],
-    "live": "Want to know how long until the next one? Pick your station."
+    "live": "Want to know how long until the next one? Pick your station.",
+    "todayDays": {
+      "monThu": "Monday to Thursday",
+      "friEve": "Friday and holiday eve",
+      "sat": "Saturday",
+      "sunHol": "Sunday and public holiday"
+    },
+    "today": {
+      "running": "Today the {day} timetable applies: the last train leaves Albolote and Armilla at {last}.",
+      "lateNight": "Tonight the {day} timetable still applies: the last train leaves Albolote and Armilla at {last}.",
+      "before": "Today the {day} timetable applies: the first train leaves at {first} and the last at {last}.",
+      "after": "Today's service has finished. Tomorrow the {day} timetable applies: the first train leaves at {first}.",
+      "every": "Right now trains run every {every} minutes.",
+      "uncertain": "Today is a holiday or holiday eve that the official timetable doesn't cover in detail: check the official website."
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What time does the Granada metro close?",
+        "a": "The last train leaves Albolote and Armilla at {lastEarly} from Monday to Thursday and on Sundays and public holidays, and at {lastLate} on Fridays, Saturdays and the eve of public holidays."
+      },
+      {
+        "q": "What time is the first train?",
+        "a": "Every day, the first train leaves Albolote and Armilla at {first}. It reaches the other stops a few minutes later."
+      },
+      {
+        "q": "How often does the Granada metro run?",
+        "a": "From Monday to Friday, every {weekdayMin} to {weekdayMax} minutes. On Saturdays, every {satMin} minutes in the middle of the day, and on Sundays and public holidays every {sunMin}. At night, from {nightFrom} to {nightTo}, every {night} minutes."
+      },
+      {
+        "q": "What are the metro hours on public holidays?",
+        "a": "Public holidays follow the Sunday timetable: {first} to {lastSun}. On the eve of a public holiday the last train leaves at {lastLate}, as on Fridays."
+      },
+      {
+        "q": "Does the Granada metro run on 1 January?",
+        "a": "Yes. 1 January is a public holiday, so the Sunday and holiday timetable applies, from {first} to {lastSun}, unless the operator announces different hours."
+      }
+    ]
   },
   "fares": {
     "title": "Granada metro fares: tickets, travel cards and passes",
     "description": "Granada metro prices: single ticket €1.35, €0.49 per trip with a wallet balance or Consorcio card, and a 30-day pass. Which card to get and where to buy it.",
     "heading": "Granada metro fares",
-    "intro": "A single ticket costs €1.35. With a wallet balance or the Consorcio card, each trip costs €0.49. Tickets are loaded onto a card, which you pay for separately.",
+    "intro": "A trip on the Granada metro costs €1.35 with a single ticket, or €0.49 with a wallet balance or the Consorcio card. Tickets are loaded onto a card, which you pay for separately.",
     "faresTitle": "Trips and passes",
     "cardsTitle": "Cards",
     "name": "Ticket",
@@ -200,7 +237,30 @@
       }
     },
     "seePoint": "Ask at the point of sale",
-    "time": "Each trip can last up to 90 minutes from when you validate on entry."
+    "time": "Each trip can last up to 90 minutes from when you validate on entry.",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "How much is the Granada metro?",
+        "a": "A single ticket (univiaje) costs {single}. With a wallet balance or the Consorcio card, each trip costs {wallet}, a temporarily discounted price."
+      },
+      {
+        "q": "What is the cheapest way to travel?",
+        "a": "For occasional trips, a wallet balance or the Consorcio card, at {wallet} per trip. If you travel every day, the 30-day pass costs {pass30} for unlimited trips."
+      },
+      {
+        "q": "Where do I buy a metro card?",
+        "a": "The flexible card ({flexible}) is sold at the machines in every station. The Consorcio card is sold at tobacconists and kiosks; each station's page lists the closest ones."
+      },
+      {
+        "q": "Is there a ticket for tourists?",
+        "a": "Yes. The 1-day tourist card costs {tourist} and gives one person unlimited trips that day. There are also 2, 3 and 5-day versions."
+      },
+      {
+        "q": "How long does a trip last?",
+        "a": "Each trip can last up to 90 minutes from when you validate your card on entry."
+      }
+    ]
   },
   "checked": "Checked on {date} on the",
   "officialSite": "official Metropolitano de Granada website",

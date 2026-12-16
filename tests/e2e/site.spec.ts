@@ -92,6 +92,33 @@ test("a stale notice is shown to the visitor", async ({ page }) => {
   await expect(page.locator("[data-board-state]")).toHaveText("Not up to date");
 });
 
+test.describe("today's timetable", () => {
+  test("on a Saturday night it gives the 02:00 last train and the night frequency", async ({ page }) => {
+    // 22:30 UTC on Saturday 16 January 2027 is 23:30 in Granada, whatever the browser's time zone.
+    await page.clock.setFixedTime(new Date("2027-01-16T22:30:00Z"));
+    await page.goto("/horarios/");
+    await expect(page.locator("[data-today]")).toHaveText(
+      "Hoy rige el horario de sábados: el último metro sale de Albolote y Armilla a las 02:00. Ahora pasa cada 15 minutos.",
+    );
+  });
+
+  test("in English, after midnight it is still the night before", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-01-16T00:15:00Z")); // 01:15 on Saturday in Granada
+    await page.goto("/en/timetable/");
+    await expect(page.locator("[data-today]")).toHaveText(
+      "Tonight the Friday and holiday eve timetable still applies: the last train leaves Albolote and Armilla at 02:00. Right now trains run every 15 minutes.",
+    );
+  });
+
+  test("without JavaScript the general timetable stays", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/horarios/");
+    await expect(page.locator("[data-today]")).toContainText("El último metro sale a las 23:00, o a las 02:00");
+    await context.close();
+  });
+});
+
 test("no page scrolls sideways", async ({ page }) => {
   await mockStatus(page);
   await mockSocket(page);
