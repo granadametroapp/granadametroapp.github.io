@@ -18,4 +18,4 @@ export const HERO_SCREENSHOT = { src: "/images/app/screenshot-ios-dark.webp", wi
  * GoatCounter endpoint for cookieless visit counts, e.g. "https://<code>.goatcounter.com/count".
  * Empty means no analytics script is added to the pages.
  */
-export const GOATCOUNTER_URL = "";
+export const GOATCOUNTER_URL = "https://granadametro.goatcounter.com/count";
