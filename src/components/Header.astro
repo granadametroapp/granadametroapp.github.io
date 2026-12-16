@@ -5,22 +5,58 @@ import { routeFor } from "../lib/routes";
 interface Props { lang: Lang; otherLangPath: string }
 const { lang, otherLangPath } = Astro.props;
 const t = useText(lang);
+const otherLang = lang === "es" ? "en" : "es";
 const links = (["stations", "timetable", "fares"] as const).map((page) => ({ href: routeFor(page, lang), label: t.nav[page] }));
 const current = Astro.url.pathname;
 ---
-<header class="site-header">
-  <a class="brand" href={routeFor("home", lang)}>
-    <span class="brand-dot" aria-hidden="true"></span>
-    <span class="brand-name">Granada Metro App</span>
-    <span class="brand-note">{t.unofficial}</span>
-  </a>
-  <nav class="site-nav" aria-label={t.nav.menu}>
-    {links.map((link) => <a href={link.href} aria-current={current.startsWith(link.href) ? "page" : undefined}>{link.label}</a>)}
-  </nav>
-  <div class="header-actions">
-    <a href={otherLangPath} lang={lang === "es" ? "en" : "es"} hreflang={lang === "es" ? "en" : "es"} aria-label={t.otherLang}>
-      <span class="lang-long">{t.otherLang}</span><span class="lang-short">{lang === "es" ? "EN" : "ES"}</span>
+<div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href={routeFor("home", lang)}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">Granada Metro App</span>
+        <span class="brand-note">{t.unofficial}</span>
+      </span>
     </a>
-    <a class="button" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+
+    <nav class="site-nav" id="site-nav" aria-label={t.nav.menu} data-nav>
+      <div class="nav-track" data-nav-track>
+        <ul class="nav-links">
+          {links.map((link) => (
+            <li><a href={link.href} aria-current={current.startsWith(link.href) ? "page" : undefined}>{link.label}</a></li>
+          ))}
+        </ul>
+        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
+      </div>
+      <div class="nav-extra">
+        <a class="button" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-link" href={otherLangPath} lang={otherLang} hreflang={otherLang} aria-label={t.otherLang}>
+        {otherLang.toUpperCase()}
+      </a>
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label={t.theme.toggle}
+        data-label-light={t.theme.light} data-label-dark={t.theme.dark}>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <a class="button button-small download-desktop" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+      <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false"
+        aria-label={t.nav.open} data-label-open={t.nav.open} data-label-close={t.nav.close}>
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
   </div>
 </header>
+<script>
+  import "../scripts/header";
+</script>

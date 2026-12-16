@@ -1,0 +1,108 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+html.no-scroll { overflow: hidden; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.6 var(--font);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+main { flex: 1; }
+
+/* Colours only animate while the visitor switches theme, never on load. */
+.theme-transition, .theme-transition *, .theme-transition *::before, .theme-transition *::after {
+  transition: background-color var(--medium) ease, border-color var(--medium) ease, color var(--medium) ease, fill var(--medium) ease !important;
+}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { list-style: none; }
+strong { font-weight: 600; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+
+a { color: var(--red-text); text-decoration: none; }
+
+/* Links inside running text keep a faint underline (not colour alone) that firms up on hover. */
+.prose a, .checked a {
+  text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--fast) ease;
+}
+.prose a:hover, .checked a:hover { text-decoration-color: currentColor; }
+
+/* Standalone links: an underline that grows from the left. */
+.text-link, .board-link, .crumbs a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 1px;
+  transition: background-size var(--medium) var(--ease), color var(--fast) ease;
+}
+.text-link:hover, .board-link:hover, .crumbs a:hover { background-size: 100% 1px; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  padding: 0.6rem 1rem; border-radius: var(--radius-control);
+  background: var(--red); color: var(--on-red); font-weight: 600;
+  transition: top var(--fast) var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+/* A hairline across the content width only, not the gutters. */
+.divided { background: linear-gradient(var(--line), var(--line)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat; }
+
+.container { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+.lead { max-width: 56ch; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border: 0; border-radius: var(--radius-control);
+  background: var(--red); color: var(--on-red);
+  font: 600 0.9375rem / 1 var(--font); letter-spacing: -0.005em;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--fast) ease, transform var(--fast) var(--ease), box-shadow var(--medium) var(--ease);
+}
+.button:hover { background: var(--red-hover); transform: translateY(-1px); box-shadow: var(--shadow-button); }
+.button:active { transform: translateY(0); box-shadow: none; }
+.button-small { padding: 0.55rem 0.95rem; font-size: 0.875rem; }
+
+.icon-button {
+  display: inline-grid; place-items: center;
+  width: 2.375rem; height: 2.375rem;
+  border: 1px solid transparent; border-radius: var(--radius-control);
+  background: transparent; color: var(--ink); cursor: pointer;
+  transition: background-color var(--fast) ease, border-color var(--fast) ease;
+}
+.icon-button:hover { background: var(--surface); border-color: var(--line); }
+
+/* Store badges */
+.store-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.store-buttons a { display: block; border-radius: 8px; transition: transform var(--fast) var(--ease), opacity var(--fast) ease; }
+.store-buttons a:hover { transform: translateY(-2px); }
+.store-buttons img { height: 48px; width: auto; }
+[data-theme="dark"] .store-buttons img { box-shadow: 0 0 0 1px #3a3f48; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  @view-transition { navigation: none; }
+}
