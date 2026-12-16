@@ -6,7 +6,7 @@ import { JSDOM } from "jsdom";
 
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
 const SITE = "https://granadametro.com";
-const NOT_INDEXED = ["/404.html", "/marketing.html"];
+const NOT_INDEXED = ["/404.html", "/marketing.html", "/descargar/", "/en/download/"];
 const MAX_DESCRIPTION = 175;
 const errors = [];
 const fail = (page, message) => errors.push(`${page}: ${message}`);

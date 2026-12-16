@@ -7,6 +7,8 @@ describe("routes", () => {
     expect(routeFor("home", "en")).toBe("/en/");
     expect(routeFor("stations", "es")).toBe("/estaciones/");
     expect(routeFor("station", "en", "recogidas")).toBe("/en/stations/recogidas/");
+    expect(routeFor("download", "es")).toBe("/descargar/");
+    expect(routeFor("download", "en")).toBe("/en/download/");
   });
 
   it("lists both languages plus x-default as alternates", () => {

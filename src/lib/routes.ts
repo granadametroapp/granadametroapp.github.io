@@ -7,6 +7,7 @@ const paths = {
   station: { es: "/estaciones/{slug}/", en: "/en/stations/{slug}/" },
   timetable: { es: "/horarios/", en: "/en/timetable/" },
   fares: { es: "/tarifas/", en: "/en/fares/" },
+  download: { es: "/descargar/", en: "/en/download/" },
 } as const;
 
 export type Page = keyof typeof paths;

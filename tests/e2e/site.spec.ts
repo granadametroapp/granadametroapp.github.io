@@ -166,3 +166,52 @@ test.describe("without JavaScript", () => {
     await expect(page.getByText("Recogidas es la parada 16 de las 26")).toBeVisible();
   });
 });
+
+test.describe("download link", () => {
+  const PLAY = "https://play.google.com/store/apps/details?id=com.josedelosrios.MetroGranadaApp";
+  const APP_STORE = "https://apps.apple.com/es/app/granadametro/id6757682003";
+  const stub = (page: Page) =>
+    page.route(/^https:\/\/(play\.google|apps\.apple)\.com\//, (route) => route.fulfill({ contentType: "text/html", body: "store" }));
+
+  test.describe("on Android", () => {
+    test.use({ userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" });
+    test("goes to Google Play", async ({ page }) => {
+      await stub(page);
+      for (const path of ["/descargar/", "/en/download/"]) {
+        await page.goto(path);
+        await expect(page).toHaveURL(PLAY);
+      }
+    });
+  });
+
+  test.describe("on iPhone", () => {
+    test.use({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1" });
+    test("goes to the App Store", async ({ page }) => {
+      await stub(page);
+      await page.goto("/descargar/");
+      await expect(page).toHaveURL(APP_STORE);
+    });
+  });
+
+  test.describe("on a desktop", () => {
+    test.use({ userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", hasTouch: false, isMobile: false });
+    test("stays and shows both stores", async ({ page }) => {
+      await page.goto("/en/download/");
+      await expect(page).toHaveURL("/en/download/");
+      await expect(page.getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", PLAY);
+      await expect(page.getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", APP_STORE);
+      await page.getByRole("link", { name: "Español" }).click();
+      await expect(page).toHaveURL("/descargar/");
+    });
+  });
+});
+
+test("the header download button opens the download page", async ({ page, isMobile }) => {
+  await mockStatus(page);
+  await mockSocket(page);
+  await page.goto("/horarios/");
+  const header = page.locator("[data-header]");
+  if (isMobile) await header.locator("[data-menu-toggle]").click();
+  // Check the target, not the navigation: on a phone /descargar/ moves on to the store straight away.
+  await expect(header.getByRole("link", { name: "Descargar" }).filter({ visible: true })).toHaveAttribute("href", "/descargar/");
+});
