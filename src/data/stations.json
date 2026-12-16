@@ -426,12 +426,14 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Paraninfo del Parque Tecnológico de la Salud",
-        "Centro del Profesorado de Granada"
+        "Parque Ana Orantes",
+        "Pabellón deportivo Veleta",
+        "Hospital Universitario Clínico San Cecilio (a unos 500 metros)"
       ],
       "en": [
-        "Health Science Technology Park assembly hall (Paraninfo PTS)",
-        "Granada teachers' centre"
+        "Ana Orantes park",
+        "Veleta sports hall",
+        "San Cecilio University Hospital (about 500 metres)"
       ]
     },
     "services": []
