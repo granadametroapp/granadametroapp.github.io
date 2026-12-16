@@ -1,5 +1,7 @@
 ---
 import Checked from "../components/Checked.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { breadcrumbList, webPage } from "../lib/structuredData";
 import schedule from "../data/schedule.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { locale, useText, type Lang } from "../lib/i18n";
@@ -11,8 +13,14 @@ const { lang } = Astro.props;
 const t = useText(lang);
 const dayNames: Record<string, string> = t.timetable.days;
 const minutes = new Intl.NumberFormat(locale(lang));
+const path = routeFor("timetable", lang);
+const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.nav.timetable, path }];
 ---
 <BaseLayout lang={lang} page="timetable" title={t.timetable.title} description={t.timetable.description}>
+  <Fragment slot="head">
+    <JsonLd data={breadcrumbList(crumbs)} />
+    <JsonLd data={webPage({ name: t.timetable.heading, description: t.timetable.description, path, lang, checkedOn: schedule.checkedOn })} />
+  </Fragment>
   <div class="page prose">
     <h1 class="page-title">{t.timetable.heading}</h1>
     <p class="lead">{t.timetable.intro}</p>
