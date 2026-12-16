@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import { useText, type Lang } from "../lib/i18n";
 import { routeFor } from "../lib/routes";
 
@@ -13,7 +14,7 @@ const current = Astro.url.pathname;
 <header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href={routeFor("home", lang)}>
-      <span class="brand-mark" aria-hidden="true"></span>
+      <BrandMark />
       <span class="brand-text">
         <span class="brand-name">Granada Metro App</span>
         <span class="brand-note">{t.unofficial}</span>
@@ -30,7 +31,7 @@ const current = Astro.url.pathname;
         <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
       </div>
       <div class="nav-extra">
-        <a class="button" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+        <a class="button" href={routeFor("download", lang)}>{t.nav.download}</a>
       </div>
     </nav>
 
@@ -49,7 +50,7 @@ const current = Astro.url.pathname;
           <path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
         </svg>
       </button>
-      <a class="button button-small download-desktop" href={`${routeFor("home", lang)}#download`}>{t.nav.download}</a>
+      <a class="button button-small download-desktop" href={routeFor("download", lang)}>{t.nav.download}</a>
       <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false"
         aria-label={t.nav.open} data-label-open={t.nav.open} data-label-close={t.nav.close}>
         <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>

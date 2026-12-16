@@ -25,6 +25,8 @@ En local, el tablero en directo funciona por WebSocket. El respaldo REST y el es
 
 La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
 
+`/descargar/` y `/en/download/` llevan cada móvil a su tienda (como onelink.to); en ordenador muestran los dos botones. Úsalas en carteles, QR y redes.
+
 ## Versión de la app
 
 La app lee `public/app-version.json` al abrirse. Si su versión es anterior a la de `latest`, avisa al usuario y le lleva a la tienda.

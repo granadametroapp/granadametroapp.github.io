@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import { TEAM } from "../lib/config";
 import { useText, type Lang } from "../lib/i18n";
 import { routeFor } from "../lib/routes";
@@ -11,7 +12,7 @@ const t = useText(lang);
   <div class="container footer-inner">
     <div class="footer-brand">
       <a class="brand" href={routeFor("home", lang)}>
-        <span class="brand-mark" aria-hidden="true"></span>
+        <BrandMark />
         <span class="brand-name">Granada Metro App</span>
       </a>
       <p class="disclaimer"><strong>{t.footer.disclaimerTitle}</strong> {t.footer.disclaimer}</p>

@@ -44,7 +44,7 @@ const image = absoluteUrl("/images/share.png");
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {page && alternates(page, slug).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+    {!noindex && page && alternates(page, slug).map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Granada Metro App" />
     <meta property="og:title" content={title} />

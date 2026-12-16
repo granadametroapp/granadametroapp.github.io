@@ -1,0 +1,29 @@
+---
+import StoreButtons from "../components/StoreButtons.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useText, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useText(lang);
+---
+<BaseLayout lang={lang} page="download" title={t.download.title} description={t.download.description} noindex>
+  <div class="page prose">
+    <h1 class="page-title">{t.download.heading}</h1>
+    <p class="lead" data-redirecting hidden>{t.download.redirecting}</p>
+    <p>{t.download.choose}</p>
+    <StoreButtons lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  // Works like onelink.to: phones go straight to their store, desktops see both buttons.
+  import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../lib/config";
+  import { storeFor } from "../lib/storeRedirect";
+
+  const store = storeFor(navigator.userAgent, navigator.maxTouchPoints);
+  if (store) {
+    document.querySelector<HTMLElement>("[data-redirecting]")?.removeAttribute("hidden");
+    location.replace(store === "apple" ? APP_STORE_URL : GOOGLE_PLAY_URL);
+  }
+</script>

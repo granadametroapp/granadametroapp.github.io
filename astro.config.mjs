@@ -1,7 +1,8 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
-const NOT_IN_SITEMAP = /\/(404|marketing)(\.html)?\/?$/;
+// /descargar/ and /en/download/ only send phones to their store, so they are not indexed.
+const NOT_IN_SITEMAP = /\/(404|marketing|descargar|download)(\.html)?\/?$/;
 
 const HTML_FILES = /\/(form|privacidad)$/;
 

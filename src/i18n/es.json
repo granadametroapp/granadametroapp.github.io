@@ -205,6 +205,13 @@
   "checked": "Datos comprobados el {date} en la",
   "officialSite": "web oficial del Metropolitano de Granada",
   "checkedEnd": "Pueden cambiar sin previo aviso.",
+  "download": {
+    "title": "Descargar Granada Metro App",
+    "description": "Descarga gratis la app no oficial del Metro de Granada para Android o iPhone.",
+    "heading": "Descarga la app",
+    "redirecting": "Te estamos llevando a la tienda de tu móvil…",
+    "choose": "Si no se abre sola, elige tu tienda:"
+  },
   "notFound": {
     "title": "Página no encontrada",
     "text": "Esta parada no existe. Vuelve al inicio o elige una estación."
