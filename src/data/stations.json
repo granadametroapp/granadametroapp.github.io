@@ -8,8 +8,14 @@
     "lon": -3.653268,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Centro Sociocultural Fernando de los Ríos",
+        "Ayuntamiento de Albolote"
+      ],
+      "en": [
+        "Fernando de los Ríos cultural centre",
+        "Albolote town hall"
+      ]
     },
     "services": [
       "office",
@@ -25,8 +31,12 @@
     "lon": -3.64581,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Polígono industrial de Juncaril"
+      ],
+      "en": [
+        "Juncaril industrial estate"
+      ]
     },
     "services": [
       "parkRide"
@@ -55,8 +65,14 @@
     "lon": -3.6342,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Anfiteatro Municipal Carlos Cano",
+        "Piscina municipal de Maracena"
+      ],
+      "en": [
+        "Carlos Cano municipal amphitheatre",
+        "Maracena municipal swimming pool"
+      ]
     },
     "services": []
   },
@@ -69,8 +85,14 @@
     "lon": -3.630402,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Ayuntamiento de Maracena",
+        "Teatro Municipal de Maracena"
+      ],
+      "en": [
+        "Maracena town hall",
+        "Maracena municipal theatre"
+      ]
     },
     "services": []
   },
@@ -83,8 +105,14 @@
     "lon": -3.624452,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Complejo Deportivo Cerrillo de Maracena",
+        "Piscina Inacua Antonio Prieto"
+      ],
+      "en": [
+        "Cerrillo de Maracena sports complex",
+        "Inacua Antonio Prieto swimming pool"
+      ]
     },
     "services": []
   },
@@ -116,10 +144,12 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Estación de Autobuses de Granada"
+        "Estación de Autobuses de Granada",
+        "Centro comercial Alcampo (a unos 400 metros)"
       ],
       "en": [
-        "Granada bus station"
+        "Granada bus station",
+        "Alcampo shopping centre (about 400 metres)"
       ]
     },
     "services": []
@@ -147,8 +177,12 @@
     "lon": -3.615037,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Instituto Francisco Ayala"
+      ],
+      "en": [
+        "Francisco Ayala secondary school"
+      ]
     },
     "services": []
   },
@@ -161,8 +195,14 @@
     "lon": -3.614677,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Hospital Materno-Infantil (Virgen de las Nieves)",
+        "Juzgados de La Caleta"
+      ],
+      "en": [
+        "Maternity and children's hospital (Virgen de las Nieves)",
+        "La Caleta courts"
+      ]
     },
     "services": []
   },
@@ -198,10 +238,12 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Estación de Ferrocarril de Granada"
+        "Estación de Ferrocarril de Granada",
+        "Campus de Fuentenueva (Universidad de Granada)"
       ],
       "en": [
-        "Granada railway station"
+        "Granada railway station",
+        "Fuentenueva campus (University of Granada)"
       ]
     },
     "services": []
@@ -217,11 +259,13 @@
     "pointsOfInterest": {
       "es": [
         "Campus de Fuentenueva (Universidad de Granada)",
-        "Real Monasterio de San Jerónimo"
+        "Real Monasterio de San Jerónimo",
+        "Biblioteca Pública Provincial de Granada"
       ],
       "en": [
         "Fuentenueva campus (University of Granada)",
-        "Royal Monastery of San Jerónimo"
+        "Royal Monastery of San Jerónimo",
+        "Granada public library"
       ]
     },
     "services": [
@@ -237,8 +281,14 @@
     "lon": -3.609754,
     "underground": true,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Centro Municipal Gran Capitán",
+        "Biblioteca Pública Provincial de Granada"
+      ],
+      "en": [
+        "Gran Capitán municipal centre",
+        "Granada public library"
+      ]
     },
     "services": []
   },
@@ -252,10 +302,14 @@
     "underground": true,
     "pointsOfInterest": {
       "es": [
-        "Zona comercial y de ocio del centro de Granada"
+        "Zona comercial y de ocio del centro de Granada",
+        "Centro comercial Neptuno",
+        "Casa-Museo Federico García Lorca (Huerta de San Vicente)"
       ],
       "en": [
-        "Shops and leisure in Granada city centre"
+        "Shopping and nightlife in central Granada",
+        "Neptuno shopping centre",
+        "Federico García Lorca house museum (Huerta de San Vicente)"
       ]
     },
     "services": [
@@ -273,11 +327,13 @@
     "pointsOfInterest": {
       "es": [
         "Parque de las Ciencias (a unos 500 metros)",
-        "Restos arqueológicos de la estación Alcázar Genil"
+        "Restos arqueológicos de la estación Alcázar Genil",
+        "Palacio de Congresos de Granada"
       ],
       "en": [
-        "Parque de las Ciencias science museum (about 500 metres away)",
-        "Archaeological remains in Alcázar Genil station"
+        "Parque de las Ciencias science museum (about 500 metres)",
+        "Archaeological remains in Alcázar Genil station",
+        "Granada conference centre (Palacio de Congresos)"
       ]
     },
     "services": []
@@ -291,8 +347,14 @@
     "lon": -3.596624,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Mercado Merca 80",
+        "Biblioteca Municipal Francisco Ayala"
+      ],
+      "en": [
+        "Merca 80 market",
+        "Francisco Ayala municipal library"
+      ]
     },
     "services": []
   },
@@ -305,8 +367,12 @@
     "lon": -3.595427,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Complejo Deportivo Núñez Blanca"
+      ],
+      "en": [
+        "Núñez Blanca sports complex"
+      ]
     },
     "services": []
   },
@@ -320,10 +386,12 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Palacio Municipal de los Deportes"
+        "Palacio Municipal de los Deportes",
+        "Estadio Nuevo Los Cármenes (a unos 300 metros)"
       ],
       "en": [
-        "Palacio Municipal de los Deportes sports arena"
+        "Granada sports arena (Palacio de los Deportes)",
+        "Nuevo Los Cármenes stadium (about 300 metres)"
       ]
     },
     "services": []
@@ -338,10 +406,12 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Estadio Nuevo Los Cármenes (Granada CF)"
+        "Estadio Nuevo Los Cármenes (Granada CF)",
+        "Parque Miguel Ríos"
       ],
       "en": [
-        "Nuevo Los Cármenes stadium (Granada CF)"
+        "Nuevo Los Cármenes stadium (Granada CF)",
+        "Miguel Ríos park"
       ]
     },
     "services": []
@@ -355,8 +425,14 @@
     "lon": -3.600994,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Paraninfo del Parque Tecnológico de la Salud",
+        "Centro del Profesorado de Granada"
+      ],
+      "en": [
+        "Health Science Technology Park assembly hall (Paraninfo PTS)",
+        "Granada teachers' centre"
+      ]
     },
     "services": []
   },
@@ -392,10 +468,10 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Zona comercial y de ocio"
+        "Centro comercial Nevada Shopping"
       ],
       "en": [
-        "Shopping and leisure area"
+        "Nevada Shopping centre"
       ]
     },
     "services": []
@@ -409,8 +485,14 @@
     "lon": -3.620821,
     "underground": false,
     "pointsOfInterest": {
-      "es": [],
-      "en": []
+      "es": [
+        "Parque de la Paz",
+        "Piscina cubierta municipal de Armilla"
+      ],
+      "en": [
+        "Parque de la Paz",
+        "Armilla municipal indoor pool"
+      ]
     },
     "services": []
   },
@@ -424,10 +506,12 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Ayuntamiento de Armilla"
+        "Ayuntamiento de Armilla",
+        "Teatro de Armilla"
       ],
       "en": [
-        "Armilla town hall"
+        "Armilla town hall",
+        "Armilla theatre"
       ]
     },
     "services": [

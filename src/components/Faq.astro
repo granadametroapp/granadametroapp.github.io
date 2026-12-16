@@ -1,0 +1,19 @@
+---
+import JsonLd from "./JsonLd.astro";
+
+interface Props {
+  title: string;
+  /** Questions with their answers already filled in. The visible text and the FAQPage data come from the same items. */
+  items: readonly { q: string; a: string }[];
+}
+const { title, items } = Astro.props;
+const faqPage = {
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+};
+---
+<section class="faq" data-faq aria-labelledby="faq-title">
+  <h2 id="faq-title">{title}</h2>
+  {items.map((item) => <><h3>{item.q}</h3><p>{item.a}</p></>)}
+  <JsonLd data={faqPage} />
+</section>

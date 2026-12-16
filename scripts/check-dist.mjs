@@ -76,10 +76,20 @@ const jsonLdTypes = (doc) =>
       return [];
     }
   });
-const REQUIRED_TYPES = { "/horarios/": ["BreadcrumbList", "WebPage"], "/en/timetable/": ["BreadcrumbList", "WebPage"], "/tarifas/": ["BreadcrumbList", "WebPage"], "/en/fares/": ["BreadcrumbList", "WebPage"] };
-for (const [path, types] of Object.entries(REQUIRED_TYPES)) {
-  const found = jsonLdTypes(pages.get(path)).map((data) => data["@type"]);
-  for (const type of types) if (!found.includes(type)) fail(path, `missing ${type} JSON-LD`);
+const FAQ_PAGES = ["/horarios/", "/en/timetable/", "/tarifas/", "/en/fares/"];
+for (const path of FAQ_PAGES) {
+  const doc = pages.get(path);
+  const found = jsonLdTypes(doc).map((data) => data["@type"]);
+  for (const type of ["BreadcrumbList", "WebPage", "FAQPage"]) if (!found.includes(type)) fail(path, `missing ${type} JSON-LD`);
+
+  // Google requires the FAQ data to match what the page shows.
+  const faq = jsonLdTypes(doc).find((data) => data["@type"] === "FAQPage");
+  const shown = [...doc.querySelectorAll("[data-faq] h3")].map((h3) => h3.textContent.trim());
+  const questions = faq?.mainEntity?.map((entry) => entry.name) ?? [];
+  if (JSON.stringify(shown) !== JSON.stringify(questions)) fail(path, "FAQPage questions differ from the visible FAQ");
+  for (const entry of faq?.mainEntity ?? []) {
+    if (/\{\w+\}/.test(entry.acceptedAnswer.text)) fail(path, `unfilled placeholder in FAQ answer: ${entry.acceptedAnswer.text}`);
+  }
 }
 for (const [path, doc] of pages) {
   if (!/^\/(en\/stations|estaciones)\/[^/]+\/$/.test(path)) continue;

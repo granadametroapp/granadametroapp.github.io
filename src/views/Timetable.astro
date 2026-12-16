@@ -1,10 +1,11 @@
 ---
 import Checked from "../components/Checked.astro";
+import Faq from "../components/Faq.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { breadcrumbList, webPage } from "../lib/structuredData";
 import schedule from "../data/schedule.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { locale, useText, type Lang } from "../lib/i18n";
+import { fill, locale, useText, type Lang } from "../lib/i18n";
 import { routeFor } from "../lib/routes";
 import { stations } from "../lib/stations";
 
@@ -14,6 +15,29 @@ const t = useText(lang);
 const dayNames: Record<string, string> = t.timetable.days;
 const minutes = new Intl.NumberFormat(locale(lang));
 const path = routeFor("timetable", lang);
+
+const day = (id: string) => {
+  const found = schedule.days.find((d) => d.id === id);
+  if (!found) throw new Error(`schedule.json has no day type ${id}`);
+  return found;
+};
+const everyOf = (id: string) => day(id).frequencies.map(([, , every]) => Number(every));
+const nightSlot = day("friEve").frequencies.at(-1) ?? [];
+const faqValues = {
+  first: day("monThu").first,
+  lastEarly: day("monThu").last,
+  lastLate: day("friEve").last,
+  lastSun: day("sunHol").last,
+  weekdayMin: minutes.format(Math.min(...everyOf("monThu"))),
+  weekdayMax: minutes.format(Math.max(...everyOf("monThu"))),
+  satMin: minutes.format(Math.min(...everyOf("sat"))),
+  sunMin: minutes.format(Math.min(...everyOf("sunHol"))),
+  nightFrom: String(nightSlot[0]),
+  nightTo: String(nightSlot[1]),
+  night: minutes.format(Number(nightSlot[2])),
+};
+const faq = t.timetable.faq.map((item) => ({ q: item.q, a: fill(item.a, faqValues) }));
+const todayStrings = JSON.stringify({ today: t.timetable.today, days: t.timetable.todayDays });
 const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.nav.timetable, path }];
 ---
 <BaseLayout lang={lang} page="timetable" title={t.timetable.title} description={t.timetable.description}>
@@ -23,7 +47,7 @@ const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.na
   </Fragment>
   <div class="page prose">
     <h1 class="page-title">{t.timetable.heading}</h1>
-    <p class="lead">{t.timetable.intro}</p>
+    <p class="lead" data-today data-lang={lang} data-text={todayStrings} aria-live="polite">{t.timetable.intro}</p>
     <p>{t.timetable.terminals}</p>
     <h2>{t.timetable.hoursTitle}</h2>
     <div class="table-wrap">
@@ -47,8 +71,13 @@ const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.na
     <h2>{t.timetable.specialTitle}</h2>
     <ul>{t.timetable.special.map((item) => <li>{item}</li>)}</ul>
     <Checked lang={lang} date={schedule.checkedOn} source={schedule.source} />
+    <Faq title={t.timetable.faqTitle} items={faq} />
     <h2>{t.board.title}</h2>
     <p>{t.timetable.live}</p>
     <ul class="chips">{stations.map((s) => <li><a href={routeFor("station", lang, s.slug)}>{s.name}</a></li>)}</ul>
   </div>
 </BaseLayout>
+
+<script>
+  import "../scripts/today";
+</script>
