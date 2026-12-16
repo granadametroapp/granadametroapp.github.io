@@ -4,7 +4,7 @@ import bodyFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.w
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { APP_STORE_ID } from "../lib/config";
+import { APP_STORE_ID, GOATCOUNTER_URL } from "../lib/config";
 import { useText, type Lang } from "../lib/i18n";
 import { absoluteUrl, alternates, routeFor, type Page } from "../lib/routes";
 
@@ -61,6 +61,7 @@ const image = absoluteUrl("/images/share.png");
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <slot name="head" />
+    {GOATCOUNTER_URL && <script is:inline async data-goatcounter={GOATCOUNTER_URL} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>

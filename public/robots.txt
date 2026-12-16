@@ -1,4 +1,26 @@
+# granadametro.com is public transport information: every crawler is welcome,
+# including search engines, AI assistants and AI training crawlers.
+# The named groups below are deliberate. They say so explicitly, so a later
+# "Disallow" for one bot doesn't quietly change what the others may read.
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: CCBot
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://granadametro.com/sitemap-index.xml

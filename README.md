@@ -21,11 +21,20 @@ En local, el tablero en directo funciona por WebSocket. El respaldo REST y el es
 - `src/i18n/`: textos en español e inglés, con las mismas claves.
 - `src/data/stations.json` y `sellPoints.json`: copiados de `MetroGranadaApp/data`.
 - `src/data/schedule.json` y `fares.json`: copiados a mano de la web oficial. Al revisarlos, actualiza `checkedOn`. Algunos precios y horas también aparecen en los textos de `src/i18n/`.
+- `schedule.json` incluye también los festivos (Andalucía y Granada capital), que deciden qué horario se muestra como "hoy". **Cada año** añade los del año siguiente desde el BOJA y amplía `coversUntil`: un test falla cuando se acaban.
 - `src/lib/metroLiveConnection.js`: copia de la conexión en directo de la app.
 
 La app enlaza a `/form.html` y `/privacidad.html`: no cambies esas URLs.
 
 `/descargar/` y `/en/download/` llevan cada móvil a su tienda (como onelink.to); en ordenador muestran los dos botones. Úsalas en carteles, QR y redes.
+
+## SEO y asistentes de IA
+
+- `/llms.txt` se genera en `src/pages/llms.txt.ts` con los datos de horarios, tarifas y estaciones: no se edita a mano.
+- `public/robots.txt` permite todos los rastreadores, también los de IA. La lista con nombres es intencionada.
+- El sitemap lleva `lastmod` solo en horarios y tarifas, con la fecha `checkedOn` de sus datos.
+- Al publicar en `prod`, el workflow avisa a IndexNow (Bing y otros) con `scripts/indexnow.mjs`. La clave es pública: `public/<clave>.txt` y `scripts/indexnow-key.mjs` deben coincidir.
+- Las visitas se cuentan con GoatCounter, sin cookies, si `GOATCOUNTER_URL` en `src/lib/config.ts` tiene valor. Si cambias qué se mide, actualiza `privacidad.html`.
 
 ## Versión de la app
 

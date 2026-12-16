@@ -6,6 +6,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { fill, useText, type Lang } from "../lib/i18n";
 import { absoluteUrl, routeFor } from "../lib/routes";
 import { mapUrl, nearestSellPoints, neighbours, stations, type Station } from "../lib/stations";
+import { breadcrumbList } from "../lib/structuredData";
+import { openingHours } from "../lib/timetable";
+import schedule from "../data/schedule.json";
 
 interface Props { lang: Lang; station: Station }
 const { lang, station } = Astro.props;
@@ -39,11 +42,9 @@ const crumbs = [
       "@type": "TrainStation", name: fill(t.station.heading, values), url,
       geo: { "@type": "GeoCoordinates", latitude: station.lat, longitude: station.lon },
       address: { "@type": "PostalAddress", addressLocality: station.municipality, addressRegion: "Granada", addressCountry: "ES" },
+      openingHoursSpecification: openingHours(schedule),
     }} />
-    <JsonLd data={{
-      "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: absoluteUrl(crumb.path) })),
-    }} />
+    <JsonLd data={breadcrumbList(crumbs)} />
   </Fragment>
 
   <div class="page">

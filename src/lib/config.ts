@@ -13,3 +13,9 @@ export const TEAM = ["José de los Ríos", "Marcos Baena Solar", "Adolfo Martín
 
 /** Dark-mode iOS screenshot shown in the home hero. Drop the file in public/images/app/. */
 export const HERO_SCREENSHOT = { src: "/images/app/screenshot-ios-dark.webp", width: 828, height: 1792 } as const;
+
+/**
+ * GoatCounter endpoint for cookieless visit counts, e.g. "https://<code>.goatcounter.com/count".
+ * Empty means no analytics script is added to the pages.
+ */
+export const GOATCOUNTER_URL = "https://granadametro.goatcounter.com/count";
