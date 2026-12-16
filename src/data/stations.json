@@ -196,12 +196,14 @@
     "underground": false,
     "pointsOfInterest": {
       "es": [
-        "Hospital Materno-Infantil (Virgen de las Nieves)",
-        "Juzgados de La Caleta"
+        "Colegio Compañía de María",
+        "Parque Concejal José María Corpas",
+        "Barrio de Los Mondragones"
       ],
       "en": [
-        "Maternity and children's hospital (Virgen de las Nieves)",
-        "La Caleta courts"
+        "Compañía de María school",
+        "Concejal José María Corpas park",
+        "Los Mondragones neighbourhood"
       ]
     },
     "services": []
