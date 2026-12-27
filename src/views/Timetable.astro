@@ -23,7 +23,7 @@ const day = (id: string) => {
 };
 const everyOf = (id: string) => day(id).frequencies.map(([, , every]) => Number(every));
 const nightSlot = day("friEve").frequencies.at(-1) ?? [];
-const faqValues = {
+const textValues = {
   first: day("monThu").first,
   lastEarly: day("monThu").last,
   lastLate: day("friEve").last,
@@ -35,8 +35,11 @@ const faqValues = {
   nightFrom: String(nightSlot[0]),
   nightTo: String(nightSlot[1]),
   night: minutes.format(Number(nightSlot[2])),
+  eveLast: schedule.holidays.specialEves.last,
+  newYearFirst: schedule.holidays.newYear.first,
+  newYearEvery: minutes.format(schedule.holidays.newYear.every),
 };
-const faq = t.timetable.faq.map((item) => ({ q: item.q, a: fill(item.a, faqValues) }));
+const faq = t.timetable.faq.map((item) => ({ q: item.q, a: fill(item.a, textValues) }));
 const todayStrings = JSON.stringify({ today: t.timetable.today, days: t.timetable.todayDays });
 const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.nav.timetable, path }];
 ---
@@ -69,7 +72,7 @@ const crumbs = [{ name: t.nav.home, path: routeFor("home", lang) }, { name: t.na
       ))}
     </div>
     <h2>{t.timetable.specialTitle}</h2>
-    <ul>{t.timetable.special.map((item) => <li>{item}</li>)}</ul>
+    <ul>{t.timetable.special.map((item) => <li>{fill(item, textValues)}</li>)}</ul>
     <Checked lang={lang} date={schedule.checkedOn} source={schedule.source} />
     <Faq title={t.timetable.faqTitle} items={faq} />
     <h2>{t.board.title}</h2>

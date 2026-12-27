@@ -144,7 +144,9 @@
     "specialTitle": "Special days",
     "special": [
       "Football matches: some extra trains.",
-      "Virgen de las Angustias festival: extra trains until 23:00."
+      "Virgen de las Angustias festival: extra trains until 23:00.",
+      "Christmas Eve and New Year's Eve: the last train leaves at {eveLast}.",
+      "New Year's Day: trains start again at {newYearFirst} and run about every {newYearEvery} minutes through the night."
     ],
     "live": "Want to know how long until the next one? Pick your station.",
     "todayDays": {
@@ -159,7 +161,10 @@
       "before": "Today the {day} timetable applies: the first train leaves at {first} and the last at {last}.",
       "after": "Today's service has finished. Tomorrow the {day} timetable applies: the first train leaves at {first}.",
       "every": "Right now trains run every {every} minutes.",
-      "uncertain": "Today is a holiday or holiday eve that the official timetable doesn't cover in detail: check the official website."
+      "uncertain": "Today is a holiday or holiday eve that the official timetable doesn't cover in detail: check the official website.",
+      "specialEve": "On Christmas Eve and New Year's Eve the last train leaves Albolote and Armilla at {last}.",
+      "newYear": "On New Year's night trains run from {first}, about every {every} minutes.",
+      "specialCheck": "These are the usual hours for these dates: check the official website."
     },
     "faqTitle": "Frequently asked questions",
     "faq": [
@@ -177,11 +182,11 @@
       },
       {
         "q": "What are the metro hours on public holidays?",
-        "a": "Public holidays follow the Sunday timetable: {first} to {lastSun}. On the eve of a public holiday the last train leaves at {lastLate}, as on Fridays."
+        "a": "Public holidays follow the Sunday timetable: {first} to {lastSun}. On the eve of a public holiday the last train leaves at {lastLate}, as on Fridays, except on Christmas Eve and New Year's Eve, when it leaves at {eveLast}."
       },
       {
         "q": "Does the Granada metro run on 1 January?",
-        "a": "Yes. 1 January is a public holiday, so the Sunday and holiday timetable applies, from {first} to {lastSun}, unless the operator announces different hours."
+        "a": "Yes. On 1 January trains run from {newYearFirst}, about every {newYearEvery} minutes through the night, and then on the Sunday and holiday timetable until {lastSun}, unless the operator announces different hours."
       }
     ]
   },

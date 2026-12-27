@@ -144,7 +144,9 @@
     "specialTitle": "Días especiales",
     "special": [
       "Partidos de fútbol: refuerzos parciales.",
-      "Virgen de las Angustias: refuerzos hasta las 23:00."
+      "Virgen de las Angustias: refuerzos hasta las 23:00.",
+      "Nochebuena y Nochevieja: el último metro sale a las {eveLast}.",
+      "Año Nuevo: el metro vuelve a funcionar desde la {newYearFirst}, cada {newYearEvery} minutos aproximadamente durante la madrugada."
     ],
     "live": "¿Quieres saber cuánto falta ahora mismo? Elige tu estación.",
     "todayDays": {
@@ -159,7 +161,10 @@
       "before": "Hoy rige el horario de {day}: el primer metro sale a las {first} y el último a las {last}.",
       "after": "El servicio de hoy ha terminado. Mañana rige el horario de {day}: el primer metro sale a las {first}.",
       "every": "Ahora pasa cada {every} minutos.",
-      "uncertain": "Es un día festivo o víspera que el horario oficial no detalla: confírmalo en la web oficial."
+      "uncertain": "Es un día festivo o víspera que el horario oficial no detalla: confírmalo en la web oficial.",
+      "specialEve": "En Nochebuena y Nochevieja el último metro sale de Albolote y Armilla a las {last}.",
+      "newYear": "En la madrugada de Año Nuevo hay metro desde la {first}, cada {every} minutos aproximadamente.",
+      "specialCheck": "Es el horario habitual de estas fechas: confírmalo en la web oficial."
     },
     "faqTitle": "Preguntas frecuentes",
     "faq": [
@@ -177,11 +182,11 @@
       },
       {
         "q": "¿Qué horario tiene el metro en festivo?",
-        "a": "Los festivos se aplica el horario de domingo: de {first} a {lastSun}. La víspera de un festivo, el último metro sale a las {lastLate}, como los viernes."
+        "a": "Los festivos se aplica el horario de domingo: de {first} a {lastSun}. La víspera de un festivo, el último metro sale a las {lastLate}, como los viernes, salvo en Nochebuena y Nochevieja, que sale a las {eveLast}."
       },
       {
         "q": "¿Funciona el metro de Granada el 1 de enero?",
-        "a": "Sí. El 1 de enero es festivo, así que se aplica el horario de domingos y festivos, de {first} a {lastSun}, salvo que la empresa anuncie otro horario."
+        "a": "Sí. El 1 de enero hay metro desde la {newYearFirst}, cada {newYearEvery} minutos aproximadamente durante la madrugada, y después con el horario de domingos y festivos hasta las {lastSun}, salvo que la empresa anuncie otro horario."
       }
     ]
   },

@@ -84,6 +84,41 @@ describe("serviceAt", () => {
   });
 });
 
+describe("Christmas Eve and New Year's Eve", () => {
+  const newYear = { first: "01:00", every: 15 };
+
+  it("closes at 21:15 every year, not at the normal holiday-eve time", () => {
+    for (const time of ["2026-12-31T05:00", "2026-12-31T12:00", "2026-12-31T21:14", "2029-12-31T12:00"]) {
+      expect(serviceAt(madrid(time), schedule)).toMatchObject({ state: "specialEve", last: "21:15", newYear });
+    }
+    const christmasEve = serviceAt(madrid("2027-12-24T12:00"), schedule);
+    expect(christmasEve).toMatchObject({ state: "specialEve", last: "21:15" });
+    expect(christmasEve.newYear).toBeUndefined();
+  });
+
+  it("gives New Year's night service from the early close to the normal first train", () => {
+    for (const time of ["2026-12-31T21:15", "2026-12-31T23:30", "2027-01-01T00:30", "2027-01-01T03:00", "2027-01-01T06:29"]) {
+      expect(serviceAt(madrid(time), schedule)).toMatchObject({ state: "newYearNight", newYear });
+    }
+    expect(serviceAt(madrid("2027-01-01T06:30"), schedule)).toMatchObject({ state: "running", dayType: "sunHol", last: "23:00" });
+  });
+
+  it("has no night service after Christmas Eve", () => {
+    expect(serviceAt(madrid("2027-12-24T21:15"), schedule)).toMatchObject({ state: "after", dayType: "sunHol" });
+    expect(serviceAt(madrid("2027-12-25T01:00"), schedule)).toMatchObject({ state: "before", dayType: "sunHol" });
+  });
+
+  it("announces the early close the night before, once that day's service is over", () => {
+    expect(serviceAt(madrid("2026-12-30T22:00"), schedule)).toMatchObject({ state: "running", dayType: "monThu" });
+    expect(serviceAt(madrid("2026-12-30T23:30"), schedule)).toMatchObject({ state: "specialEve", last: "21:15" });
+  });
+
+  it("still reports the late service of the night before when that night has one", () => {
+    // 30 December 2028 is a Saturday, so its trains run until 02:00 on the 31st.
+    expect(serviceAt(madrid("2028-12-31T01:00"), schedule)).toMatchObject({ state: "lateNight", dayType: "sat" });
+  });
+});
+
 describe("holiday calendar", () => {
   it("lists real dates in order, inside the period it covers", () => {
     const dates = holidays.dates;

@@ -25,6 +25,10 @@
       "https://www.juntadeandalucia.es/eboja/2026/84/BOJA26-084-00002-5812-01_00337048.pdf",
       "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
     ],
+    "specialEvesNote": "Horario por defecto de cada año. Nochebuena y Nochevieja (MM-DD) cierran antes que otras vísperas, y en Año Nuevo el servicio vuelve de madrugada.",
+    "specialEvesSource": "https://metropolitanogranada.es/Refuerzo_Servicio_Metro_Granada_Navidad_2025",
+    "specialEves": { "dates": ["12-24", "12-31"], "last": "21:15" },
+    "newYear": { "first": "01:00", "every": 15 },
     "coversUntil": "2027-12-31",
     "dates": [
       "2026-12-25",

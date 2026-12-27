@@ -12,7 +12,15 @@ const MINUTES_PER_DAY = 24 * 60;
 export type DayTypeId = "monThu" | "friEve" | "sat" | "sunHol";
 interface ScheduleDay { id: string; first: string; last: string }
 interface ScheduleDayWithFrequencies extends ScheduleDay { frequencies: readonly (readonly (string | number)[])[] }
-export interface Holidays { coversUntil: string; dates: readonly string[] }
+export interface NewYearService { first: string; every: number }
+export interface Holidays {
+  coversUntil: string;
+  dates: readonly string[];
+  /** 'MM-DD' days, every year, that close at a time of their own instead of the usual holiday-eve one. */
+  specialEves: { dates: readonly string[]; last: string };
+  /** Service on 1 January starts in the small hours, at its own frequency until the normal first train. */
+  newYear: NewYearService;
+}
 export interface Schedule { days: readonly ScheduleDayWithFrequencies[]; holidays: Holidays }
 
 /**
@@ -54,6 +62,10 @@ export function dayTypeFor(isoDate: string, holidays: Holidays): { id: DayTypeId
   return { id: "monThu", uncertain: outsideCalendar };
 }
 
+const isSpecialEve = (isoDate: string, holidays: Holidays) => holidays.specialEves.dates.includes(isoDate.slice(5));
+
+const isNewYear = (isoDate: string) => isoDate.endsWith("-01-01");
+
 /** Granada's calendar date and minutes since midnight, whatever the visitor's time zone. */
 function madridClock(now: Date): { date: string; minutes: number } {
   const parts = Object.fromEntries(
@@ -84,7 +96,7 @@ function frequencyAt(day: ScheduleDayWithFrequencies, minutes: number): number |
   return slot ? Number(slot[2]) : undefined;
 }
 
-export type ServiceState = "running" | "lateNight" | "before" | "after";
+export type ServiceState = "running" | "lateNight" | "before" | "after" | "specialEve" | "newYearNight";
 export interface Service {
   state: ServiceState;
   /** The day type the answer is about: the service running now, about to start, or tomorrow's once today's is over. */
@@ -94,9 +106,15 @@ export interface Service {
   /** Minutes between trains, only while trains run. */
   every?: number;
   uncertain: boolean;
+  /** Set when the answer should also say when trains come back on New Year's night. */
+  newYear?: NewYearService;
 }
 
-/** What the metro is doing at `now`: running (and how often), finishing last night's late service, or not yet/no longer running. */
+/**
+ * What the metro is doing at `now`: running (and how often), finishing last night's late service, or not yet/no longer
+ * running. "specialEve" is Christmas Eve or New Year's Eve, or the night before one; "newYearNight" goes from the early
+ * close on 31 December to the normal first train on 1 January.
+ */
 export function serviceAt(now: Date, schedule: Schedule): Service {
   const dayOf = (id: DayTypeId) => {
     const day = schedule.days.find((d) => d.id === id);
@@ -108,19 +126,34 @@ export function serviceAt(now: Date, schedule: Schedule): Service {
     return { state, dayType: type.id, first: day.first, last: day.last, ...(every === undefined ? {} : { every }), uncertain: type.uncertain };
   };
 
+  const { specialEves, newYear } = schedule.holidays;
+  const specialEve = (isoDate: string): Service => ({
+    ...describe("specialEve", { id: dayTypeFor(isoDate, schedule.holidays).id, uncertain: true }),
+    last: specialEves.last,
+    ...(isNewYear(addDays(isoDate, 1)) ? { newYear } : {}),
+  });
+  const newYearNight = (): Service => ({ ...describe("newYearNight", { id: "sunHol", uncertain: true }), first: newYear.first, newYear });
+
   const { date, minutes } = madridClock(now);
-  const yesterday = dayTypeFor(addDays(date, -1), schedule.holidays);
+  const previousDate = addDays(date, -1);
+  const nextDate = addDays(date, 1);
+  const yesterday = dayTypeFor(previousDate, schedule.holidays);
   const yesterdayDay = dayOf(yesterday.id);
   const lateMinutes = minutes + MINUTES_PER_DAY;
-  if (lateMinutes < serviceMinutes(yesterdayDay.last, yesterdayDay.first)) {
+  const closedEarly = isSpecialEve(previousDate, schedule.holidays);
+  if (!closedEarly && lateMinutes < serviceMinutes(yesterdayDay.last, yesterdayDay.first)) {
     return describe("lateNight", yesterday, frequencyAt(yesterdayDay, lateMinutes));
   }
 
   const today = dayTypeFor(date, schedule.holidays);
   const todayDay = dayOf(today.id);
-  if (minutes < toMinutes(todayDay.first)) return describe("before", today);
-  if (minutes >= serviceMinutes(todayDay.last, todayDay.first)) {
-    return describe("after", dayTypeFor(addDays(date, 1), schedule.holidays));
+  const closesEarly = isSpecialEve(date, schedule.holidays);
+  if (closesEarly && minutes < toMinutes(specialEves.last)) return specialEve(date);
+  if (minutes < toMinutes(todayDay.first)) return isNewYear(date) ? newYearNight() : describe("before", today);
+  if (closesEarly || minutes >= serviceMinutes(todayDay.last, todayDay.first)) {
+    if (isNewYear(nextDate)) return newYearNight();
+    if (isSpecialEve(nextDate, schedule.holidays)) return specialEve(nextDate);
+    return describe("after", dayTypeFor(nextDate, schedule.holidays));
   }
   return describe("running", today, frequencyAt(todayDay, minutes));
 }
