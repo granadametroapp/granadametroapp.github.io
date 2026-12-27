@@ -40,10 +40,20 @@ describe("todayText", () => {
     expect(text.endsWith(es.timetable.today.uncertain)).toBe(true);
   });
 
-  it("only asks people to check on Christmas Eve and New Year's Eve, without the normal hours", () => {
-    const service = { state: "specialEve", dayType: "friEve", first: "06:30", last: "02:00", uncertain: true } as const;
-    expect(todayText(service, esText, "es")).toBe(es.timetable.today.specialEve);
-    expect(todayText(service, enText, "en")).toBe(en.timetable.today.specialEve);
-    expect(todayText(service, esText, "es")).not.toContain("02:00");
+  it("gives the early close on New Year's Eve and when trains come back", () => {
+    const service = { state: "specialEve", dayType: "friEve", first: "06:30", last: "21:15", uncertain: true, newYear: { first: "01:00", every: 15 } } as const;
+    expect(todayText(service, esText, "es")).toBe(
+      "En Nochebuena y Nochevieja el último metro sale de Albolote y Armilla a las 21:15. En la madrugada de Año Nuevo hay metro desde la 01:00, cada 15 minutos aproximadamente. Es el horario habitual de estas fechas: confírmalo en la web oficial.",
+    );
+    expect(todayText({ ...service, newYear: undefined }, enText, "en")).toBe(
+      "On Christmas Eve and New Year's Eve the last train leaves Albolote and Armilla at 21:15. These are the usual hours for these dates: check the official website.",
+    );
+  });
+
+  it("only talks about the night service on New Year's night", () => {
+    const service = { state: "newYearNight", dayType: "sunHol", first: "01:00", last: "23:00", uncertain: true, newYear: { first: "01:00", every: 15 } } as const;
+    expect(todayText(service, enText, "en")).toBe(
+      "On New Year's night trains run from 01:00, about every 15 minutes. These are the usual hours for these dates: check the official website.",
+    );
   });
 });

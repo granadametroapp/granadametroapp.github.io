@@ -85,24 +85,32 @@ describe("serviceAt", () => {
 });
 
 describe("Christmas Eve and New Year's Eve", () => {
-  const special = { state: "specialEve", uncertain: true };
+  const newYear = { first: "01:00", every: 15 };
 
-  it("never gives the normal holiday-eve closing time", () => {
-    for (const time of ["2026-12-31T05:00", "2026-12-31T12:00", "2026-12-31T22:00", "2026-12-31T23:30", "2027-12-24T12:00"]) {
-      expect(serviceAt(madrid(time), schedule)).toMatchObject(special);
-      expect(serviceAt(madrid(time), schedule).every).toBeUndefined();
+  it("closes at 21:15 every year, not at the normal holiday-eve time", () => {
+    for (const time of ["2026-12-31T05:00", "2026-12-31T12:00", "2026-12-31T21:14", "2029-12-31T12:00"]) {
+      expect(serviceAt(madrid(time), schedule)).toMatchObject({ state: "specialEve", last: "21:15", newYear });
     }
+    const christmasEve = serviceAt(madrid("2027-12-24T12:00"), schedule);
+    expect(christmasEve).toMatchObject({ state: "specialEve", last: "21:15" });
+    expect(christmasEve.newYear).toBeUndefined();
   });
 
-  it("does not claim late trains in the early hours of the next day", () => {
-    expect(serviceAt(madrid("2027-01-01T01:00"), schedule)).toMatchObject(special);
-    expect(serviceAt(madrid("2027-01-01T05:00"), schedule)).toMatchObject(special);
-    expect(serviceAt(madrid("2027-01-01T10:00"), schedule)).toMatchObject({ state: "running", dayType: "sunHol" });
+  it("gives New Year's night service from the early close to the normal first train", () => {
+    for (const time of ["2026-12-31T21:15", "2026-12-31T23:30", "2027-01-01T00:30", "2027-01-01T03:00", "2027-01-01T06:29"]) {
+      expect(serviceAt(madrid(time), schedule)).toMatchObject({ state: "newYearNight", newYear });
+    }
+    expect(serviceAt(madrid("2027-01-01T06:30"), schedule)).toMatchObject({ state: "running", dayType: "sunHol", last: "23:00" });
   });
 
-  it("warns the night before, once that day's service is over", () => {
+  it("has no night service after Christmas Eve", () => {
+    expect(serviceAt(madrid("2027-12-24T21:15"), schedule)).toMatchObject({ state: "after", dayType: "sunHol" });
+    expect(serviceAt(madrid("2027-12-25T01:00"), schedule)).toMatchObject({ state: "before", dayType: "sunHol" });
+  });
+
+  it("announces the early close the night before, once that day's service is over", () => {
     expect(serviceAt(madrid("2026-12-30T22:00"), schedule)).toMatchObject({ state: "running", dayType: "monThu" });
-    expect(serviceAt(madrid("2026-12-30T23:30"), schedule)).toMatchObject(special);
+    expect(serviceAt(madrid("2026-12-30T23:30"), schedule)).toMatchObject({ state: "specialEve", last: "21:15" });
   });
 
   it("still reports the late service of the night before when that night has one", () => {
