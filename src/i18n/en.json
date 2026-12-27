@@ -144,7 +144,8 @@
     "specialTitle": "Special days",
     "special": [
       "Football matches: some extra trains.",
-      "Virgen de las Angustias festival: extra trains until 23:00."
+      "Virgen de las Angustias festival: extra trains until 23:00.",
+      "Christmas Eve and New Year's Eve: the metro usually closes early (at 21:15 in 2025). Check this year's hours on the official website."
     ],
     "live": "Want to know how long until the next one? Pick your station.",
     "todayDays": {
@@ -159,7 +160,8 @@
       "before": "Today the {day} timetable applies: the first train leaves at {first} and the last at {last}.",
       "after": "Today's service has finished. Tomorrow the {day} timetable applies: the first train leaves at {first}.",
       "every": "Right now trains run every {every} minutes.",
-      "uncertain": "Today is a holiday or holiday eve that the official timetable doesn't cover in detail: check the official website."
+      "uncertain": "Today is a holiday or holiday eve that the official timetable doesn't cover in detail: check the official website.",
+      "specialEve": "On Christmas Eve and New Year's Eve the metro usually closes earlier than normal: in 2025 the last train left at 21:15. Check this year's hours on the official website."
     },
     "faqTitle": "Frequently asked questions",
     "faq": [
@@ -177,7 +179,7 @@
       },
       {
         "q": "What are the metro hours on public holidays?",
-        "a": "Public holidays follow the Sunday timetable: {first} to {lastSun}. On the eve of a public holiday the last train leaves at {lastLate}, as on Fridays."
+        "a": "Public holidays follow the Sunday timetable: {first} to {lastSun}. On the eve of a public holiday the last train leaves at {lastLate}, as on Fridays, except on Christmas Eve and New Year's Eve, when it usually closes earlier."
       },
       {
         "q": "Does the Granada metro run on 1 January?",

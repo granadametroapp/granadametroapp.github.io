@@ -39,4 +39,11 @@ describe("todayText", () => {
     const text = todayText({ state: "running", dayType: "sunHol", first: "06:30", last: "23:00", every: 11, uncertain: true }, esText, "es");
     expect(text.endsWith(es.timetable.today.uncertain)).toBe(true);
   });
+
+  it("only asks people to check on Christmas Eve and New Year's Eve, without the normal hours", () => {
+    const service = { state: "specialEve", dayType: "friEve", first: "06:30", last: "02:00", uncertain: true } as const;
+    expect(todayText(service, esText, "es")).toBe(es.timetable.today.specialEve);
+    expect(todayText(service, enText, "en")).toBe(en.timetable.today.specialEve);
+    expect(todayText(service, esText, "es")).not.toContain("02:00");
+  });
 });

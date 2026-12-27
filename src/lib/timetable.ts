@@ -12,7 +12,12 @@ const MINUTES_PER_DAY = 24 * 60;
 export type DayTypeId = "monThu" | "friEve" | "sat" | "sunHol";
 interface ScheduleDay { id: string; first: string; last: string }
 interface ScheduleDayWithFrequencies extends ScheduleDay { frequencies: readonly (readonly (string | number)[])[] }
-export interface Holidays { coversUntil: string; dates: readonly string[] }
+export interface Holidays {
+  coversUntil: string;
+  dates: readonly string[];
+  /** 'MM-DD' days, every year, that close at a time of their own instead of the usual holiday-eve one. */
+  specialEves: readonly string[];
+}
 export interface Schedule { days: readonly ScheduleDayWithFrequencies[]; holidays: Holidays }
 
 /**
@@ -54,6 +59,8 @@ export function dayTypeFor(isoDate: string, holidays: Holidays): { id: DayTypeId
   return { id: "monThu", uncertain: outsideCalendar };
 }
 
+const isSpecialEve = (isoDate: string, holidays: Holidays) => holidays.specialEves.includes(isoDate.slice(5));
+
 /** Granada's calendar date and minutes since midnight, whatever the visitor's time zone. */
 function madridClock(now: Date): { date: string; minutes: number } {
   const parts = Object.fromEntries(
@@ -84,7 +91,7 @@ function frequencyAt(day: ScheduleDayWithFrequencies, minutes: number): number |
   return slot ? Number(slot[2]) : undefined;
 }
 
-export type ServiceState = "running" | "lateNight" | "before" | "after";
+export type ServiceState = "running" | "lateNight" | "before" | "after" | "specialEve";
 export interface Service {
   state: ServiceState;
   /** The day type the answer is about: the service running now, about to start, or tomorrow's once today's is over. */
@@ -96,7 +103,10 @@ export interface Service {
   uncertain: boolean;
 }
 
-/** What the metro is doing at `now`: running (and how often), finishing last night's late service, or not yet/no longer running. */
+/**
+ * What the metro is doing at `now`: running (and how often), finishing last night's late service, or not yet/no longer
+ * running. Around Christmas Eve and New Year's Eve it is "specialEve", whose first and last times must not be shown.
+ */
 export function serviceAt(now: Date, schedule: Schedule): Service {
   const dayOf = (id: DayTypeId) => {
     const day = schedule.days.find((d) => d.id === id);
@@ -108,19 +118,27 @@ export function serviceAt(now: Date, schedule: Schedule): Service {
     return { state, dayType: type.id, first: day.first, last: day.last, ...(every === undefined ? {} : { every }), uncertain: type.uncertain };
   };
 
+  /** Christmas Eve and New Year's Eve: the operator sets the hours each year, so none are claimed. */
+  const specialEve = (isoDate: string) => describe("specialEve", { id: dayTypeFor(isoDate, schedule.holidays).id, uncertain: true });
+
   const { date, minutes } = madridClock(now);
-  const yesterday = dayTypeFor(addDays(date, -1), schedule.holidays);
+  const previousDate = addDays(date, -1);
+  const nextDate = addDays(date, 1);
+  const yesterday = dayTypeFor(previousDate, schedule.holidays);
   const yesterdayDay = dayOf(yesterday.id);
+  if (isSpecialEve(previousDate, schedule.holidays) && minutes < toMinutes(yesterdayDay.first)) return specialEve(previousDate);
   const lateMinutes = minutes + MINUTES_PER_DAY;
   if (lateMinutes < serviceMinutes(yesterdayDay.last, yesterdayDay.first)) {
     return describe("lateNight", yesterday, frequencyAt(yesterdayDay, lateMinutes));
   }
 
+  if (isSpecialEve(date, schedule.holidays)) return specialEve(date);
   const today = dayTypeFor(date, schedule.holidays);
   const todayDay = dayOf(today.id);
   if (minutes < toMinutes(todayDay.first)) return describe("before", today);
   if (minutes >= serviceMinutes(todayDay.last, todayDay.first)) {
-    return describe("after", dayTypeFor(addDays(date, 1), schedule.holidays));
+    if (isSpecialEve(nextDate, schedule.holidays)) return specialEve(nextDate);
+    return describe("after", dayTypeFor(nextDate, schedule.holidays));
   }
   return describe("running", today, frequencyAt(todayDay, minutes));
 }

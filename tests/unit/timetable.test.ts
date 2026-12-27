@@ -84,6 +84,33 @@ describe("serviceAt", () => {
   });
 });
 
+describe("Christmas Eve and New Year's Eve", () => {
+  const special = { state: "specialEve", uncertain: true };
+
+  it("never gives the normal holiday-eve closing time", () => {
+    for (const time of ["2026-12-31T05:00", "2026-12-31T12:00", "2026-12-31T22:00", "2026-12-31T23:30", "2027-12-24T12:00"]) {
+      expect(serviceAt(madrid(time), schedule)).toMatchObject(special);
+      expect(serviceAt(madrid(time), schedule).every).toBeUndefined();
+    }
+  });
+
+  it("does not claim late trains in the early hours of the next day", () => {
+    expect(serviceAt(madrid("2027-01-01T01:00"), schedule)).toMatchObject(special);
+    expect(serviceAt(madrid("2027-01-01T05:00"), schedule)).toMatchObject(special);
+    expect(serviceAt(madrid("2027-01-01T10:00"), schedule)).toMatchObject({ state: "running", dayType: "sunHol" });
+  });
+
+  it("warns the night before, once that day's service is over", () => {
+    expect(serviceAt(madrid("2026-12-30T22:00"), schedule)).toMatchObject({ state: "running", dayType: "monThu" });
+    expect(serviceAt(madrid("2026-12-30T23:30"), schedule)).toMatchObject(special);
+  });
+
+  it("still reports the late service of the night before when that night has one", () => {
+    // 30 December 2028 is a Saturday, so its trains run until 02:00 on the 31st.
+    expect(serviceAt(madrid("2028-12-31T01:00"), schedule)).toMatchObject({ state: "lateNight", dayType: "sat" });
+  });
+});
+
 describe("holiday calendar", () => {
   it("lists real dates in order, inside the period it covers", () => {
     const dates = holidays.dates;

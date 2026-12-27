@@ -144,7 +144,8 @@
     "specialTitle": "Días especiales",
     "special": [
       "Partidos de fútbol: refuerzos parciales.",
-      "Virgen de las Angustias: refuerzos hasta las 23:00."
+      "Virgen de las Angustias: refuerzos hasta las 23:00.",
+      "Nochebuena y Nochevieja: suele cerrar antes (en 2025, a las 21:15). Confirma el horario de este año en la web oficial."
     ],
     "live": "¿Quieres saber cuánto falta ahora mismo? Elige tu estación.",
     "todayDays": {
@@ -159,7 +160,8 @@
       "before": "Hoy rige el horario de {day}: el primer metro sale a las {first} y el último a las {last}.",
       "after": "El servicio de hoy ha terminado. Mañana rige el horario de {day}: el primer metro sale a las {first}.",
       "every": "Ahora pasa cada {every} minutos.",
-      "uncertain": "Es un día festivo o víspera que el horario oficial no detalla: confírmalo en la web oficial."
+      "uncertain": "Es un día festivo o víspera que el horario oficial no detalla: confírmalo en la web oficial.",
+      "specialEve": "En Nochebuena y Nochevieja el metro suele cerrar antes de lo habitual: en 2025 el último salió a las 21:15. Confirma el horario de este año en la web oficial."
     },
     "faqTitle": "Preguntas frecuentes",
     "faq": [
@@ -177,7 +179,7 @@
       },
       {
         "q": "¿Qué horario tiene el metro en festivo?",
-        "a": "Los festivos se aplica el horario de domingo: de {first} a {lastSun}. La víspera de un festivo, el último metro sale a las {lastLate}, como los viernes."
+        "a": "Los festivos se aplica el horario de domingo: de {first} a {lastSun}. La víspera de un festivo, el último metro sale a las {lastLate}, como los viernes, salvo en Nochebuena y Nochevieja, cuando suele cerrar antes."
       },
       {
         "q": "¿Funciona el metro de Granada el 1 de enero?",
